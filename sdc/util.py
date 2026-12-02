@@ -104,3 +104,73 @@ def rich_text_value(runs, align=None, header=None, list=None, indent=None):  # n
 def random_key32():
     """32 hex characters, upper case (the editor's GUID-style keys)."""
     return os.urandom(16).hex().upper()
+
+
+# ---- dynamic dates for date filters (dynDate / datePreset in the JS client) ----
+DYN_TYPE = {'day': 3, 'week': 4, 'month': 5, 'quarter': 14, 'year': 6}
+
+
+def _js_date(y, m0, d):
+    """new Date(y, m0, d) as a datetime.date: months and days past the ends roll over, as in JS (d 0 = last day before)."""
+    import datetime
+    y, m0 = y + m0 // 12, m0 % 12
+    return datetime.date(y, m0 + 1, 1) + datetime.timedelta(days=d - 1)
+
+
+def dyn_date(type='day', days=0, months=0, month=0, day=0, week=0, weekday=0, today=None):  # noqa: A002
+    """The editor's dynamic date string 'isDyn::<type>::<days>::<months>::<month>::<day>::<week>::<weekday>::<shown>::0::0::0'."""
+    import datetime
+    t = today or datetime.date.today()
+    if type == 'day':
+        d = t + datetime.timedelta(days=days)
+    elif type == 'week':
+        x = t + datetime.timedelta(days=days)
+        d = x + datetime.timedelta(days=weekday - (x.weekday() + 1) % 7)   # JS getDay(): Sunday 0
+    else:
+        p = _js_date(t.year, t.month - 1 + months, 1)
+        if type == 'month':
+            d = _js_date(p.year, p.month, 0) if day < 0 else _js_date(p.year, p.month - 1, day or 1)
+        elif type == 'quarter':
+            q = (p.month - 1) - (p.month - 1) % 3
+            d = _js_date(p.year, q + 3, 0) if day < 0 else _js_date(p.year, q, day or 1)
+        else:
+            d = _js_date(p.year, (month or 1) - 1, day or 1)
+    shown = f'{d.month}/{d.day}/{d.year}'
+    return '::'.join(str(v) for v in ['isDyn', DYN_TYPE[type], days, months, month, day, week, weekday, shown, 0, 0, 0])
+
+
+def date_preset(spec, today=None):
+    """'today', 'yesterday', 'mtd', 'qtd', 'ytd', 'last|next N day|week|month|quarter|year(s)' -> {'fn', 'value'}."""
+    s = str(spec).strip().lower()
+
+    def D(**o):
+        return dyn_date(today=today, **o)
+
+    def between(a, b):
+        return {'fn': 17, 'value': D(**a) + '\u001e' + D(**b)}
+    now = {'type': 'day'}
+    if s == 'today':
+        return between(now, now)
+    if s == 'yesterday':
+        return between({'type': 'day', 'days': -1}, {'type': 'day', 'days': -1})
+    if s == 'mtd':
+        return between({'type': 'month', 'day': 1}, now)
+    if s == 'qtd':
+        return between({'type': 'quarter', 'day': 1}, now)
+    if s == 'ytd':
+        return between({'type': 'year', 'month': 1, 'day': 1}, now)
+    m = re.match(r'^(last|next)\s+(\d+)\s+(day|week|month|quarter|year)s?$', s)
+    if not m:
+        raise ValueError('Unknown date preset: ' + str(spec))
+    n, last, unit = int(m.group(2)), m.group(1) == 'last', m.group(3)
+    if unit == 'day':
+        return (between({'type': 'day', 'days': -n}, {'type': 'day', 'days': -1}) if last
+                else between({'type': 'day', 'days': 1}, {'type': 'day', 'days': n}))
+    if unit == 'week':
+        return (between({'type': 'week', 'days': -7 * n}, {'type': 'week', 'days': -7, 'weekday': 6}) if last
+                else between({'type': 'week', 'days': 7}, {'type': 'week', 'days': 7 * n, 'weekday': 6}))
+    k = {'month': 1, 'quarter': 3, 'year': 12}[unit]
+    first = {'month': 1, 'day': 1} if unit == 'year' else {'day': 1}
+    end = {'month': 12, 'day': 31} if unit == 'year' else {'day': -1}
+    return (between({'type': unit, 'months': -k * n, **first}, {'type': unit, 'months': -k, **end}) if last
+            else between({'type': unit, 'months': k, **first}, {'type': unit, 'months': k * n, **end}))

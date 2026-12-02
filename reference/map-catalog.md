@@ -15,7 +15,12 @@ The reference map read for its settings: "Test Map Dashboard" (Shared Studio), a
 
 ## Building one from code
 
-1. `insertMapbox({ newKey, layout })`, then fill zones: `MAP_ZONE.geo` (12) the geo attribute, `colorBy` (7), `sizeBy` (8).
+`insertMap` (JS) / `insert_map` (Python) does all of this in one call, verified 2026-12-01 by a map built from code alone.
+By hand:
+
+1. `insertMapbox({ newKey, layout })`, then fill zones: `MAP_ZONE.geo` (12) the geo attribute, `latitude` (17) and
+   `longitude` (18) the attribute's Latitude and Longitude forms (unit type **21**, the form id), `colorBy` (7),
+   `sizeBy` (8), `tooltip` (9).
 2. **Show the attribute's Latitude and Longitude forms in the template.** Without them the map draws its legend and
    nothing else. `updateTemplate` › `addForm` for each form id (`availableObjects.attributes[].forms`, `formGeoRole` 5 and 6).
 3. Widget props (`setWidgetProps(key, MAPBOX_CLASS, …)`, plain `fmt`, unitType 522 on a saved dashboard). Start from an
@@ -29,8 +34,15 @@ The reference map read for its settings: "Test Map Dashboard" (Shared Studio), a
 4. Colors: `metricThresholds(mapKey, colorMetricId, bands, 'value')` with `flr`/`ceil` in metric units (0.15 = 15%).
    The threshold dialog has no orange-to-blue diverging preset, so set the bands from code.
 
+## In a spec (Python builder)
+
+Item type `map` (README, "The spec"). The builder reads the geo attribute's Latitude and Longitude forms from the dataset
+and does all of the above. `sdc check` flags a bubble map on an attribute without them. Example:
+[examples/executive-overview-profitability.json](../examples/executive-overview-profitability.json).
+
 ## Gotchas
 
+- The Lat / Long zones and the props without the forms in the template: legend only, no points (test map, 2026-12-01).
 - Setting only `gtp` from code left the map empty. Points drew after the editor itself switched Type to Bubble: that
   wrote `lat`/`lng` and `maxst`/`minst`. In the same step the editor copied the Color By metric onto Size By, so check Size By afterwards.
 - Saving the dashboard **in the editor** gave the dataset's derived metrics new ids. Re-read ids from the saved instance (e.g.

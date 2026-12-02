@@ -80,6 +80,9 @@ From the instance's selector data (`{"k":"W127","wid":1,"elms":[...],"ces":[...]
 
 ## Building it from code (verified 2026-11-12)
 
+In a Python spec these are the top-level `filters` list (README, "The spec"): element filters, date qualifications and
+metric filters, in panel order, with `cascade_to` for a parent filter. Ported 2026-12-01.
+
 [build-filter-panel.js](../build-filter-panel.js) rebuilt the panel on the same dataset in 4.1 s ("Filter Panel (built from code) v4",
 My Reports). Read back, every stored value matches the source: styles 0/4/0/0/0/4, `ckgi`/`ckgo` 0, 1, 2, 3/0, 3/1, 4 (the server
 groups Department and Category by itself once the cascade is added), Department `tks` = K33 + Category, Week Start Date selection

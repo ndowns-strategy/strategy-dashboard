@@ -5,16 +5,17 @@ sends the same actions in the same edit calls; tests/test_parity.py checks that 
 the JS file and reference/*.md explain each helper; only Python-specific notes are repeated here.
 
 Pass 1 (2026-11-22) ports the core, pages and the helpers the Lincoln dashboard used. The rest of the JS helpers
-(Modern Grids with row/column sets, filters, selectors, heat map, Sankey, bubble, stacked bar, time attributes) are still JS-only.
+(Modern Grids with row/column sets, on-canvas and object selectors, heat map, Sankey, bubble, stacked bar, time attributes) are still
+JS-only. The map and the chapter filter panel were ported 2026-12-01.
 """
 import json
 import re
 import time
 
 from .constants import (AUTO_SUMMARY_INSTRUCTION, chart_look, iconic_kpi_look, CUSTOM_VIS_CLASS, DONUT_LABEL, DONUT_ZONE, GRAPH_MATRIX_CLASS,
-                        KPI_CARD_CLASS, METRIC_NAMES, TEXT_HEIGHT_PAD, VIS, ZONE)
+                        KPI_CARD_CLASS, MAP_DEFAULTS, MAP_TYPE, MAP_ZONE, MAPBOX_CLASS, METRIC_NAMES, TEXT_HEIGHT_PAD, VIS, ZONE)
 from .transport import StrategyError
-from .util import (bgr, esc_attr, jdump, js_num, js_str, parse_float_prefix, random_key32, rich_text_value,
+from .util import (bgr, date_preset, esc_attr, jdump, js_num, js_str, parse_float_prefix, random_key32, rich_text_value,
                    to_fixed_num)
 
 _BS = re.compile(r'"bs":"([^"]+)"')
@@ -540,6 +541,150 @@ class Session:
             _drop_zones(new_key, 7),
             _custom_vis_format(new_key, vis_name),
             {'act': 'changeGridDisplayMode', 'nodeKey': new_key, 'displayMode': 1}], [new_key])
+
+    # ---- Map (Mapbox; reference/map-catalog.md) ----
+    def insert_mapbox(self, new_key, layout, page_key='K53', proto_key='K51'):
+        """The bare Map widget (widgetType 8). insert_map builds a complete one."""
+        return self.edit([
+            {'act': 'copyUnit', 'unitKey': proto_key, 'unitType': 521, 'newKey': new_key, 'toKey': page_key},
+            _layout_action(page_key, layout),
+            _drop_zones(new_key, 8),
+            {'act': 'format', 'unitKey': new_key, 'unitType': 521, 'formatType': 1, 'format': {
+                'Visualization': {'VisualizationsEnabled': -1, 'ViewMode': 51,
+                                  'SelectedVisualization': 'MapboxVisualizationStyle',
+                                  'VisualizationList': 'MapboxVisualizationStyle', 'IPhoneVisualization': '',
+                                  'IPadVisualization': '', 'APhoneVisualization': '', 'ATabletVisualization': '',
+                                  'ReturnBinaryResult': False},
+                'FormattingWidget': {'ClassName': MAPBOX_CLASS, 'Enable': 1,
+                                     'WidgetProps': '<props><widgetProps><fmt></fmt></widgetProps></props>'}}},
+            {'act': 'changeGridDisplayMode', 'nodeKey': new_key, 'displayMode': 1}], [new_key])
+
+    def insert_map(self, new_key, layout, dataset_id, geo, lat_form=None, lng_form=None, color_by=None, size_by=None,
+                   tooltip=(), type='bubble', layer_name='Layer 1', boundary='', zoom=None, center=None,  # noqa: A002
+                   legend=True, bands=None, props=None, page_key='K53', proto_key='K51'):
+        """A complete Map: bubbles (or areas) at each element of `geo`. lat_form / lng_form: the geo attribute's
+        Latitude and Longitude form ids; without them no points draw. bands: value thresholds on color_by
+        ([{color, flr, ceil}] in metric units). center: [lng, lat]. props: raw widget props, applied last."""
+        if type not in MAP_TYPE:
+            raise ValueError('type must be one of ' + ', '.join(MAP_TYPE))
+        self.insert_mapbox(new_key, layout, page_key, proto_key)
+        tips = [size_by, *tooltip] if size_by else list(tooltip)
+        fields = [{'zoneId': MAP_ZONE['geo'], 'unitId': geo, 'unitType': 12}]
+        if lat_form:
+            fields += [{'zoneId': MAP_ZONE['latitude'], 'unitId': lat_form, 'unitType': 21},
+                       {'zoneId': MAP_ZONE['longitude'], 'unitId': lng_form, 'unitType': 21}]
+        if color_by:
+            fields.append({'zoneId': MAP_ZONE['colorBy'], 'unitId': color_by, 'unitType': 4})
+        if size_by:
+            fields.append({'zoneId': MAP_ZONE['sizeBy'], 'unitId': size_by, 'unitType': 4})
+        fields += [{'zoneId': MAP_ZONE['tooltip'], 'unitId': m, 'unitType': 4, 'unitPos': i + 1 if len(tips) > 1 else 0}
+                   for i, m in enumerate(tips)]
+        self.fill_zones(new_key, dataset_id, fields)
+        if lat_form:
+            self.form_display(new_key, geo, add=[lat_form, lng_form], unit_pos=1)
+        p = {**MAP_DEFAULTS, 'gtp': MAP_TYPE[type], 'ln': layer_name, 'lid': boundary, 'ga': geo, 'lat': lat_form or '',
+             'lng': lng_form or '', 'cmt': color_by or '', 'smt': size_by or '', 'tooltip': ''.join(tips),
+             'showLegend': 'true' if legend else 'false'}
+        if zoom is not None:
+            p['mz'] = js_num(zoom)
+        if center:
+            p['mp'] = jdump({'lng': center[0], 'lat': center[1]})
+        self.set_widget_props(new_key, MAPBOX_CLASS, {**p, **(props or {})})
+        if bands:
+            self.metric_thresholds(new_key, color_by, bands, 'value')
+
+    def form_display(self, viz_key, attr_id, add=(), remove=(), unit_pos=0):
+        """Display forms of one attribute inside one visualization (addForm / removeForm template actions)."""
+        actions = [{'act': 'removeForm', 'unitId': attr_id, 'unitType': 12, 'attFormId': f} for f in remove]
+        actions += [{'act': 'addForm', 'unitId': attr_id, 'unitType': 12, 'attFormId': f, 'unitPos': unit_pos + i}
+                    for i, f in enumerate(add)]
+        return self.edit([{'act': 'updateTemplate', 'keyContext': viz_key, 'actions': actions}], [viz_key])
+
+    # ---- chapter filter panel (reference/filter-catalog.md) ----
+    def add_chapter_filter(self, attr_id, name, selected=(), node_key='W84', ctl_key='W85', filter_panel='K49',
+                           content_stack='K33', style=9, cascade_to=(), order=0):
+        """Element filter in the chapter filter panel. style: SELECTOR_STYLE (9 search box, 0 drop-down, 1 slider, 4
+        check boxes...). selected: element ids (or [id, display] pairs). cascade_to: NODE keys of filters this narrows."""
+        ctx = '1\u001e' + node_key + '\u001e' + ctl_key
+        self.edit([
+            {'act': 'addControl', 'parentKey': filter_panel, 'nodeKey': node_key, 'ctlKey': ctl_key, 'isUC': True,
+             'unitType': 12, 'unitId': attr_id, 'targetKeys': [content_stack], 'ctlType': 1, 'gpType': 1,
+             'isParameterSelector': False},
+            {'act': 'format', 'unitType': 111, 'keyContext': ctx, 'formatType': 1, 'format': {
+                'FormattingSize': {'HeightMode': '0', 'Height': '1.4583', 'Width': '1.4479'},
+                'FormattingSelector': {'Style': style, 'ItemWidthMode': 1, 'ShowElementCount': 1, 'ExportAsShownOnWeb': 1},
+                'FormattingAppearance': {'Name': name}, 'FormattingOrder': {'ZIndex': order}}},
+            {'act': 'setControlShowAll', 'nodeKey': node_key, 'controlKey': ctl_key, 'showAll': True}], [self.node])
+        for tgt in cascade_to:
+            self.edit([{'act': 'addControlTarget', 'keyContext': ctx, 'tgtKey': tgt, 'isUC': True, 'excludeCtp': False}],
+                      [self.node])
+        if selected:
+            def el(v):
+                return 'h' + js_str(v[0] if isinstance(v, (list, tuple)) else v) + ';' + attr_id
+            self.edit([{'act': 'setSelectorElements', 'keyContext': ctx, 'ctlKey': ctl_key,
+                        'elemList': '\u001e'.join(el(v) for v in selected), 'isVisualization': False, 'include': True,
+                        'tks': content_stack}], [self.node])
+
+    def add_date_filter(self, attr_id, form_id, name, fn=8, value=None, preset=None, node_key='W89', ctl_key='W90',
+                        filter_panel='K49', content_stack='K33', today=None):
+        """Date qualification in the filter panel (style 11): fn 8 after, 17 between; value 'M/D/YYYY' or a dynamic
+        date; or preset ('ytd', 'last 12 months', ...). today: the date presets count from (default: today)."""
+        if preset:
+            dp = date_preset(preset, today)
+            fn, value = dp['fn'], dp['value']
+        ctx = '1\u001e' + node_key + '\u001e' + ctl_key
+        self.edit([{'act': 'addControl', 'parentKey': filter_panel, 'nodeKey': node_key, 'ctlKey': ctl_key, 'isUC': True,
+                    'unitType': 12, 'unitId': attr_id, 'targetKeys': [content_stack], 'ctlType': 1, 'gpType': 1,
+                    'isParameterSelector': False},
+                   {'act': 'format', 'unitType': 111, 'keyContext': ctx, 'formatType': 1,
+                    'format': {'FormattingSelector': {'Style': 11}, 'FormattingAppearance': {'Name': name}}}], [self.node])
+        return self.edit([{'act': 'setSelectorExpression', 'keyContext': ctx, 'ctlType': 1, 'objId': attr_id, 'objType': 12,
+                           'expFunction': fn, 'expFunctionType': 1, 'include': True, 'qt': 0, 'unset': False,
+                           'partialUpdate': {'selectors': [ctl_key]}, 'expConstants': value, 'dataType': 14,
+                           'fid': form_id}], [self.node])
+
+    METRIC_FILTER_OPS = {'=': 6, '<>': 7, '>': 8, '<': 9, '>=': 10, '<=': 11, 'between': 17, 'not between': 44, 'in': 22,
+                         'not in': 57, 'is null': 54, 'is not null': 55}
+    METRIC_FILTER_RANK = {'highest': (1, 2, 1), 'lowest': (2, 2, 2), 'highest%': (3, 3, 1), 'lowest%': (4, 3, 2)}
+    METRIC_FILTER_NOT = {6: 7, 7: 6, 8: 11, 11: 8, 9: 10, 10: 9, 17: 44, 44: 17, 22: 57, 57: 22, 54: 55, 55: 54}
+
+    def add_metric_filter(self, metric_id, name, style='slider', condition=None, include=True, node_key='W91',
+                          ctl_key='W92', filter_panel='K49', content_stack='K33', order=None):
+        """Metric filter in the filter panel: style 'slider' (7) or 'qualification' (8). condition: {'op', 'value'}
+        or {'rank', 'value'}; include False = Exclude."""
+        ctx = '1\u001e' + node_key + '\u001e' + ctl_key
+        fmt = {'FormattingSelector': {'Style': 8 if style == 'qualification' else 7}, 'FormattingAppearance': {'Name': name}}
+        if order is not None:
+            fmt['FormattingOrder'] = {'ZIndex': order}
+        self.edit([{'act': 'addControl', 'parentKey': filter_panel, 'nodeKey': node_key, 'ctlKey': ctl_key, 'isUC': True,
+                    'unitType': 4, 'unitId': metric_id, 'targetKeys': [content_stack], 'ctlType': 1, 'gpType': 1,
+                    'isParameterSelector': False},
+                   {'act': 'format', 'unitType': 111, 'keyContext': ctx, 'formatType': 1, 'format': fmt}], [self.node])
+        if not condition:
+            return None
+        qt, ft = 0, 1
+        if condition.get('rank'):
+            r = self.METRIC_FILTER_RANK.get(condition['rank'])
+            if not r:
+                raise ValueError('Unknown rank ' + str(condition['rank']))
+            qt, ft, fn = r
+            values = [js_str(condition['value']) + '%' if ft == 3 else condition['value']]
+            if not include:
+                raise ValueError('Exclude with rank: use the opposite rank (highest <-> lowest) instead')
+        else:
+            fn = self.METRIC_FILTER_OPS.get(condition.get('op'))
+            if not fn:
+                raise ValueError('Unknown operator ' + str(condition.get('op')))
+            v = condition.get('value')
+            values = [] if v is None else list(v) if isinstance(v, (list, tuple)) else [v]
+            if not include:
+                fn = self.METRIC_FILTER_NOT[fn]
+        act = {'act': 'setSelectorExpression', 'keyContext': ctx, 'ctlType': 1, 'objId': metric_id, 'objType': 4,
+               'expFunction': fn, 'expFunctionType': ft, 'include': include, 'qt': qt, 'unset': False,
+               'partialUpdate': {'selectors': [ctl_key]}}
+        if values:
+            act.update({'expConstants': '\u001e'.join(js_str(x) for x in values), 'dataType': 5})
+        return self.edit([act], [self.node])
 
     # ---- Iconic KPI (ImageEnhancedKPI; reference/iconic-kpi-catalog.md). No title bar. ----
     def insert_kpi(self, new_key, layout, page_key='K53', proto_key='K51'):

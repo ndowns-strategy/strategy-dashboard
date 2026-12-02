@@ -7657,5 +7657,1345 @@
    }
   ],
   "result": null
+ },
+ "insert_mapbox": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "copyUnit",
+       "unitKey": "K51",
+       "unitType": 521,
+       "newKey": "W70",
+       "toKey": "K53"
+      },
+      {
+       "act": "format",
+       "unitKey": "K53",
+       "unitType": 9,
+       "formatType": 1,
+       "format": {
+        "FormattingSize": {
+         "LayoutXML": {
+          "t": "b",
+          "o": "h",
+          "children": [
+           {
+            "t": "c",
+            "k": "K52",
+            "l": 50
+           },
+           {
+            "t": "c",
+            "k": "W70",
+            "l": 50
+           }
+          ]
+         }
+        }
+       },
+       "isJson": true
+      },
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "act": "createDefaultDropZones",
+         "nodeKey": "W70",
+         "treeType": 1,
+         "datasetType": 3,
+         "widgetType": 8
+        }
+       ]
+      },
+      {
+       "act": "format",
+       "unitKey": "W70",
+       "unitType": 521,
+       "formatType": 1,
+       "format": {
+        "Visualization": {
+         "VisualizationsEnabled": -1,
+         "ViewMode": 51,
+         "SelectedVisualization": "MapboxVisualizationStyle",
+         "VisualizationList": "MapboxVisualizationStyle",
+         "IPhoneVisualization": "",
+         "IPadVisualization": "",
+         "APhoneVisualization": "",
+         "ATabletVisualization": "",
+         "ReturnBinaryResult": false
+        },
+        "FormattingWidget": {
+         "ClassName": "com.microstrategy.web.vf.viewer.MapboxApplicationViewer",
+         "Enable": 1,
+         "WidgetProps": "<props><widgetProps><fmt></fmt></widgetProps></props>"
+        }
+       }
+      },
+      {
+       "act": "changeGridDisplayMode",
+       "nodeKey": "W70",
+       "displayMode": 1
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS0"
+    }
+   }
+  ],
+  "result": null
+ },
+ "insert_map_bubble": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "copyUnit",
+       "unitKey": "K51",
+       "unitType": 521,
+       "newKey": "W70",
+       "toKey": "K53"
+      },
+      {
+       "act": "format",
+       "unitKey": "K53",
+       "unitType": 9,
+       "formatType": 1,
+       "format": {
+        "FormattingSize": {
+         "LayoutXML": {
+          "t": "b",
+          "o": "h",
+          "children": [
+           {
+            "t": "c",
+            "k": "K52",
+            "l": 50
+           },
+           {
+            "t": "c",
+            "k": "W70",
+            "l": 50
+           }
+          ]
+         }
+        }
+       },
+       "isJson": true
+      },
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "act": "createDefaultDropZones",
+         "nodeKey": "W70",
+         "treeType": 1,
+         "datasetType": 3,
+         "widgetType": 8
+        }
+       ]
+      },
+      {
+       "act": "format",
+       "unitKey": "W70",
+       "unitType": 521,
+       "formatType": 1,
+       "format": {
+        "Visualization": {
+         "VisualizationsEnabled": -1,
+         "ViewMode": 51,
+         "SelectedVisualization": "MapboxVisualizationStyle",
+         "VisualizationList": "MapboxVisualizationStyle",
+         "IPhoneVisualization": "",
+         "IPadVisualization": "",
+         "APhoneVisualization": "",
+         "ATabletVisualization": "",
+         "ReturnBinaryResult": false
+        },
+        "FormattingWidget": {
+         "ClassName": "com.microstrategy.web.vf.viewer.MapboxApplicationViewer",
+         "Enable": 1,
+         "WidgetProps": "<props><widgetProps><fmt></fmt></widgetProps></props>"
+        }
+       }
+      },
+      {
+       "act": "changeGridDisplayMode",
+       "nodeKey": "W70",
+       "displayMode": 1
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS0"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 12,
+         "datasetId": "DS",
+         "unitId": "GEO",
+         "unitType": 12,
+         "unitPos": 0
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 17,
+         "datasetId": "DS",
+         "unitId": "LAT",
+         "unitType": 21,
+         "unitPos": 0
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 18,
+         "datasetId": "DS",
+         "unitId": "LNG",
+         "unitType": 21,
+         "unitPos": 0
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 7,
+         "datasetId": "DS",
+         "unitId": "PR",
+         "unitType": 4,
+         "unitPos": 0
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 8,
+         "datasetId": "DS",
+         "unitId": "SALES",
+         "unitType": 4,
+         "unitPos": 0
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 9,
+         "datasetId": "DS",
+         "unitId": "SALES",
+         "unitType": 4,
+         "unitPos": 1
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 9,
+         "datasetId": "DS",
+         "unitId": "QTY",
+         "unitType": 4,
+         "unitPos": 2
+        }
+       ]
+      },
+      {
+       "act": "editNode",
+       "nodeKey": "W70",
+       "datasetId": "DS"
+      }
+     ],
+     "nodes": [
+      "W70",
+      "K46"
+     ],
+     "rwb": "BS1"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "act": "addForm",
+         "unitId": "GEO",
+         "unitType": 12,
+         "attFormId": "LAT",
+         "unitPos": 1
+        },
+        {
+         "act": "addForm",
+         "unitId": "GEO",
+         "unitType": 12,
+         "attFormId": "LNG",
+         "unitPos": 2
+        }
+       ]
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS1"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "format",
+       "unitKey": "W70",
+       "unitType": 521,
+       "formatType": 1,
+       "format": {
+        "FormattingWidget": {
+         "ClassName": "com.microstrategy.web.vf.viewer.MapboxApplicationViewer",
+         "Enable": 1,
+         "WidgetProps": "<props><widgetProps><fmt><gtp value=\"2\"></gtp><lm value=\"1\"></lm><LegendPosition value=\"3\"></LegendPosition><showLegend value=\"true\"></showLegend><clgd value=\"1\"></clgd><ls value=\"true\"></ls><bmt value=\"4\"></bmt><lx value=\"0\"></lx><ln value=\"Cities\"></ln><ih value=\"0\"></ih><cr value=\"50\"></cr><cmz value=\"22\"></cmz><lang value=\"{name_en}\"></lang><ts value=\"true\"></ts><dv value=\"mapbox://styles/microstrategy/ck9i5q6ja1hsv1jphvxmqzrt5\"></dv><rosa value=\"0\"></rosa><kzp value=\"true\"></kzp><ga value=\"GEO\"></ga><gmt value=\"\"></gmt><lat value=\"LAT\"></lat><lng value=\"LNG\"></lng><cmt value=\"PR\"></cmt><smt value=\"SALES\"></smt><slc value=\"\"></slc><amt value=\"\"></amt><tooltip value=\"SALESQTY\"></tooltip><th value=\"1\"></th><dlFntFml value=\"Open Sans\"></dlFntFml><elx value=\"0\"></elx><mlb value=\"true\"></mlb><mlbt value=\"false\"></mlbt><shapeLineStyle value=\"1\"></shapeLineStyle><dlShw value=\"0\"></dlShw><dlShwAll value=\"false\"></dlShwAll><dlFntSz value=\"10pt\"></dlFntSz><dlFntStyle value=\"0\"></dlFntStyle><dlFntClr value=\"0\"></dlFntClr><dlFntHaloClr value=\"white\"></dlFntHaloClr><af value=\"1\"></af><ftFgGrpA value=\"1\"></ftFgGrpA><mtp value=\"\"></mtp><mc value=\"\"></mc><shapeLineClr value=\"#FFFFFF\"></shapeLineClr><lid value=\"\"></lid><lgds value=\"{&quot;w&quot;:-1,&quot;h&quot;:-1,&quot;ch&quot;:-1}\"></lgds><mz value=\"3.3\"></mz><mp value=\"{&quot;lng&quot;:-96.5,&quot;lat&quot;:38.5}\"></mp><mbr value=\"0\"></mbr><mpt value=\"0\"></mpt><maxst value=\"1\"></maxst><minst value=\"1\"></minst></fmt></widgetProps></props>"
+        }
+       }
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS1"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "act": "threshold",
+         "nodeKey": "W70",
+         "thresholds": [
+          {
+           "fmt": {
+            "FormattingPatterns": {
+             "FillColor": 1981086,
+             "FillStyle": 0
+            }
+           },
+           "ceil": "-0.3"
+          },
+          {
+           "fmt": {
+            "FormattingPatterns": {
+             "FillColor": 3642611,
+             "FillStyle": 0
+            }
+           },
+           "flr": "-0.3",
+           "ceil": "0"
+          },
+          {
+           "fmt": {
+            "FormattingPatterns": {
+             "FillColor": 14728326,
+             "FillStyle": 0
+            }
+           },
+           "flr": "0",
+           "ceil": "0.3"
+          },
+          {
+           "fmt": {
+            "FormattingPatterns": {
+             "FillColor": 8344100,
+             "FillStyle": 0
+            }
+           },
+           "flr": "0.3"
+          }
+         ],
+         "thresholdType": 7,
+         "basedOnId": "PR",
+         "did": "PR",
+         "objType": 4
+        }
+       ]
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS1"
+    }
+   }
+  ],
+  "result": null
+ },
+ "insert_map_area": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "copyUnit",
+       "unitKey": "K51",
+       "unitType": 521,
+       "newKey": "W70",
+       "toKey": "K53"
+      },
+      {
+       "act": "format",
+       "unitKey": "K53",
+       "unitType": 9,
+       "formatType": 1,
+       "format": {
+        "FormattingSize": {
+         "LayoutXML": {
+          "t": "b",
+          "o": "h",
+          "children": [
+           {
+            "t": "c",
+            "k": "K52",
+            "l": 50
+           },
+           {
+            "t": "c",
+            "k": "W70",
+            "l": 50
+           }
+          ]
+         }
+        }
+       },
+       "isJson": true
+      },
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "act": "createDefaultDropZones",
+         "nodeKey": "W70",
+         "treeType": 1,
+         "datasetType": 3,
+         "widgetType": 8
+        }
+       ]
+      },
+      {
+       "act": "format",
+       "unitKey": "W70",
+       "unitType": 521,
+       "formatType": 1,
+       "format": {
+        "Visualization": {
+         "VisualizationsEnabled": -1,
+         "ViewMode": 51,
+         "SelectedVisualization": "MapboxVisualizationStyle",
+         "VisualizationList": "MapboxVisualizationStyle",
+         "IPhoneVisualization": "",
+         "IPadVisualization": "",
+         "APhoneVisualization": "",
+         "ATabletVisualization": "",
+         "ReturnBinaryResult": false
+        },
+        "FormattingWidget": {
+         "ClassName": "com.microstrategy.web.vf.viewer.MapboxApplicationViewer",
+         "Enable": 1,
+         "WidgetProps": "<props><widgetProps><fmt></fmt></widgetProps></props>"
+        }
+       }
+      },
+      {
+       "act": "changeGridDisplayMode",
+       "nodeKey": "W70",
+       "displayMode": 1
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS0"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 12,
+         "datasetId": "DS",
+         "unitId": "STATE",
+         "unitType": 12,
+         "unitPos": 0
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 7,
+         "datasetId": "DS",
+         "unitId": "PR",
+         "unitType": 4,
+         "unitPos": 0
+        }
+       ]
+      },
+      {
+       "act": "editNode",
+       "nodeKey": "W70",
+       "datasetId": "DS"
+      }
+     ],
+     "nodes": [
+      "W70",
+      "K46"
+     ],
+     "rwb": "BS1"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "format",
+       "unitKey": "W70",
+       "unitType": 521,
+       "formatType": 1,
+       "format": {
+        "FormattingWidget": {
+         "ClassName": "com.microstrategy.web.vf.viewer.MapboxApplicationViewer",
+         "Enable": 1,
+         "WidgetProps": "<props><widgetProps><fmt><gtp value=\"3\"></gtp><lm value=\"1\"></lm><LegendPosition value=\"2\"></LegendPosition><showLegend value=\"false\"></showLegend><clgd value=\"1\"></clgd><ls value=\"true\"></ls><bmt value=\"4\"></bmt><lx value=\"0\"></lx><ln value=\"Layer 1\"></ln><ih value=\"0\"></ih><cr value=\"50\"></cr><cmz value=\"22\"></cmz><lang value=\"{name_en}\"></lang><ts value=\"true\"></ts><dv value=\"mapbox://styles/microstrategy/ck9i5q6ja1hsv1jphvxmqzrt5\"></dv><rosa value=\"0\"></rosa><kzp value=\"true\"></kzp><ga value=\"STATE\"></ga><gmt value=\"\"></gmt><lat value=\"\"></lat><lng value=\"\"></lng><cmt value=\"PR\"></cmt><smt value=\"\"></smt><slc value=\"\"></slc><amt value=\"\"></amt><tooltip value=\"\"></tooltip><th value=\"1\"></th><dlFntFml value=\"Open Sans\"></dlFntFml><elx value=\"0\"></elx><mlb value=\"true\"></mlb><mlbt value=\"false\"></mlbt><shapeLineStyle value=\"1\"></shapeLineStyle><dlShw value=\"0\"></dlShw><dlShwAll value=\"false\"></dlShwAll><dlFntSz value=\"10pt\"></dlFntSz><dlFntStyle value=\"0\"></dlFntStyle><dlFntClr value=\"0\"></dlFntClr><dlFntHaloClr value=\"white\"></dlFntHaloClr><af value=\"1\"></af><ftFgGrpA value=\"1\"></ftFgGrpA><mtp value=\"\"></mtp><mc value=\"\"></mc><shapeLineClr value=\"#FFFFFF\"></shapeLineClr><lid value=\"adm1\"></lid><lgds value=\"{&quot;w&quot;:-1,&quot;h&quot;:-1,&quot;ch&quot;:-1}\"></lgds><mz value=\"4\"></mz><mp value=\"{&quot;lng&quot;:-96.5,&quot;lat&quot;:38.5}\"></mp><mbr value=\"0\"></mbr><mpt value=\"0\"></mpt><maxst value=\"1\"></maxst><minst value=\"1\"></minst></fmt></widgetProps></props>"
+        }
+       }
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS1"
+    }
+   }
+  ],
+  "result": null
+ },
+ "insert_map_tooltips": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "copyUnit",
+       "unitKey": "K51",
+       "unitType": 521,
+       "newKey": "W70",
+       "toKey": "K53"
+      },
+      {
+       "act": "format",
+       "unitKey": "K53",
+       "unitType": 9,
+       "formatType": 1,
+       "format": {
+        "FormattingSize": {
+         "LayoutXML": {
+          "t": "b",
+          "o": "h",
+          "children": [
+           {
+            "t": "c",
+            "k": "K52",
+            "l": 50
+           },
+           {
+            "t": "c",
+            "k": "W70",
+            "l": 50
+           }
+          ]
+         }
+        }
+       },
+       "isJson": true
+      },
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "act": "createDefaultDropZones",
+         "nodeKey": "W70",
+         "treeType": 1,
+         "datasetType": 3,
+         "widgetType": 8
+        }
+       ]
+      },
+      {
+       "act": "format",
+       "unitKey": "W70",
+       "unitType": 521,
+       "formatType": 1,
+       "format": {
+        "Visualization": {
+         "VisualizationsEnabled": -1,
+         "ViewMode": 51,
+         "SelectedVisualization": "MapboxVisualizationStyle",
+         "VisualizationList": "MapboxVisualizationStyle",
+         "IPhoneVisualization": "",
+         "IPadVisualization": "",
+         "APhoneVisualization": "",
+         "ATabletVisualization": "",
+         "ReturnBinaryResult": false
+        },
+        "FormattingWidget": {
+         "ClassName": "com.microstrategy.web.vf.viewer.MapboxApplicationViewer",
+         "Enable": 1,
+         "WidgetProps": "<props><widgetProps><fmt></fmt></widgetProps></props>"
+        }
+       }
+      },
+      {
+       "act": "changeGridDisplayMode",
+       "nodeKey": "W70",
+       "displayMode": 1
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS0"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 12,
+         "datasetId": "DS",
+         "unitId": "GEO",
+         "unitType": 12,
+         "unitPos": 0
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 17,
+         "datasetId": "DS",
+         "unitId": "LAT",
+         "unitType": 21,
+         "unitPos": 0
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 18,
+         "datasetId": "DS",
+         "unitId": "LNG",
+         "unitType": 21,
+         "unitPos": 0
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 9,
+         "datasetId": "DS",
+         "unitId": "A1",
+         "unitType": 4,
+         "unitPos": 1
+        },
+        {
+         "ax": 0,
+         "act": "addDropZoneUnit",
+         "zoneId": 9,
+         "datasetId": "DS",
+         "unitId": "A2",
+         "unitType": 4,
+         "unitPos": 2
+        }
+       ]
+      },
+      {
+       "act": "editNode",
+       "nodeKey": "W70",
+       "datasetId": "DS"
+      }
+     ],
+     "nodes": [
+      "W70",
+      "K46"
+     ],
+     "rwb": "BS1"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "act": "addForm",
+         "unitId": "GEO",
+         "unitType": 12,
+         "attFormId": "LAT",
+         "unitPos": 1
+        },
+        {
+         "act": "addForm",
+         "unitId": "GEO",
+         "unitType": 12,
+         "attFormId": "LNG",
+         "unitPos": 2
+        }
+       ]
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS1"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "format",
+       "unitKey": "W70",
+       "unitType": 521,
+       "formatType": 1,
+       "format": {
+        "FormattingWidget": {
+         "ClassName": "com.microstrategy.web.vf.viewer.MapboxApplicationViewer",
+         "Enable": 1,
+         "WidgetProps": "<props><widgetProps><fmt><gtp value=\"2\"></gtp><lm value=\"1\"></lm><LegendPosition value=\"3\"></LegendPosition><showLegend value=\"true\"></showLegend><clgd value=\"1\"></clgd><ls value=\"true\"></ls><bmt value=\"4\"></bmt><lx value=\"0\"></lx><ln value=\"Layer 1\"></ln><ih value=\"0\"></ih><cr value=\"50\"></cr><cmz value=\"22\"></cmz><lang value=\"{name_en}\"></lang><ts value=\"true\"></ts><dv value=\"mapbox://styles/microstrategy/ck9i5q6ja1hsv1jphvxmqzrt5\"></dv><rosa value=\"0\"></rosa><kzp value=\"true\"></kzp><ga value=\"GEO\"></ga><gmt value=\"\"></gmt><lat value=\"LAT\"></lat><lng value=\"LNG\"></lng><cmt value=\"\"></cmt><smt value=\"\"></smt><slc value=\"\"></slc><amt value=\"\"></amt><tooltip value=\"A1A2\"></tooltip><th value=\"1\"></th><dlFntFml value=\"Open Sans\"></dlFntFml><elx value=\"0\"></elx><mlb value=\"true\"></mlb><mlbt value=\"false\"></mlbt><shapeLineStyle value=\"1\"></shapeLineStyle><dlShw value=\"0\"></dlShw><dlShwAll value=\"false\"></dlShwAll><dlFntSz value=\"10pt\"></dlFntSz><dlFntStyle value=\"0\"></dlFntStyle><dlFntClr value=\"0\"></dlFntClr><dlFntHaloClr value=\"white\"></dlFntHaloClr><af value=\"1\"></af><ftFgGrpA value=\"1\"></ftFgGrpA><mtp value=\"\"></mtp><mc value=\"\"></mc><shapeLineClr value=\"#FFFFFF\"></shapeLineClr><lid value=\"\"></lid><lgds value=\"{&quot;w&quot;:-1,&quot;h&quot;:-1,&quot;ch&quot;:-1}\"></lgds><mz value=\"3.3\"></mz><mp value=\"{&quot;lng&quot;:-96.5,&quot;lat&quot;:38.5}\"></mp><mbr value=\"0\"></mbr><mpt value=\"0\"></mpt><maxst value=\"1\"></maxst><minst value=\"1\"></minst></fmt></widgetProps></props>"
+        }
+       }
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS1"
+    }
+   }
+  ],
+  "result": null
+ },
+ "insert_map_bad_type": {
+  "calls": [],
+  "result": {
+   "error": "type must be one of bubble, area"
+  }
+ },
+ "form_display": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "updateTemplate",
+       "keyContext": "W70",
+       "actions": [
+        {
+         "act": "removeForm",
+         "unitId": "GEO",
+         "unitType": 12,
+         "attFormId": "ID"
+        },
+        {
+         "act": "addForm",
+         "unitId": "GEO",
+         "unitType": 12,
+         "attFormId": "LAT",
+         "unitPos": 1
+        },
+        {
+         "act": "addForm",
+         "unitId": "GEO",
+         "unitType": 12,
+         "attFormId": "LNG",
+         "unitPos": 2
+        }
+       ]
+      }
+     ],
+     "nodes": [
+      "W70"
+     ],
+     "rwb": "BS0"
+    }
+   }
+  ],
+  "result": null
+ },
+ "add_chapter_filter": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "addControl",
+       "parentKey": "K49",
+       "nodeKey": "W84",
+       "ctlKey": "W85",
+       "isUC": true,
+       "unitType": 12,
+       "unitId": "ATTR",
+       "targetKeys": [
+        "K33"
+       ],
+       "ctlType": 1,
+       "gpType": 1,
+       "isParameterSelector": false
+      },
+      {
+       "act": "format",
+       "unitType": 111,
+       "keyContext": "1\u001eW84\u001eW85",
+       "formatType": 1,
+       "format": {
+        "FormattingSize": {
+         "HeightMode": "0",
+         "Height": "1.4583",
+         "Width": "1.4479"
+        },
+        "FormattingSelector": {
+         "Style": 9,
+         "ItemWidthMode": 1,
+         "ShowElementCount": 1,
+         "ExportAsShownOnWeb": 1
+        },
+        "FormattingAppearance": {
+         "Name": "Region"
+        },
+        "FormattingOrder": {
+         "ZIndex": 0
+        }
+       }
+      },
+      {
+       "act": "setControlShowAll",
+       "nodeKey": "W84",
+       "controlKey": "W85",
+       "showAll": true
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS0"
+    }
+   }
+  ],
+  "result": null
+ },
+ "add_chapter_filter_full": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "addControl",
+       "parentKey": "K49",
+       "nodeKey": "W86",
+       "ctlKey": "W87",
+       "isUC": true,
+       "unitType": 12,
+       "unitId": "ATTR",
+       "targetKeys": [
+        "K33"
+       ],
+       "ctlType": 1,
+       "gpType": 1,
+       "isParameterSelector": false
+      },
+      {
+       "act": "format",
+       "unitType": 111,
+       "keyContext": "1\u001eW86\u001eW87",
+       "formatType": 1,
+       "format": {
+        "FormattingSize": {
+         "HeightMode": "0",
+         "Height": "1.4583",
+         "Width": "1.4479"
+        },
+        "FormattingSelector": {
+         "Style": 0,
+         "ItemWidthMode": 1,
+         "ShowElementCount": 1,
+         "ExportAsShownOnWeb": 1
+        },
+        "FormattingAppearance": {
+         "Name": "Category"
+        },
+        "FormattingOrder": {
+         "ZIndex": 2
+        }
+       }
+      },
+      {
+       "act": "setControlShowAll",
+       "nodeKey": "W86",
+       "controlKey": "W87",
+       "showAll": true
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS0"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "addControlTarget",
+       "keyContext": "1\u001eW86\u001eW87",
+       "tgtKey": "W90",
+       "isUC": true,
+       "excludeCtp": false
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS1"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "setSelectorElements",
+       "keyContext": "1\u001eW86\u001eW87",
+       "ctlKey": "W87",
+       "elemList": "hFurniture;ATTR\u001eh20260718;ATTR",
+       "isVisualization": false,
+       "include": true,
+       "tks": "K33"
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS1"
+    }
+   }
+  ],
+  "result": null
+ },
+ "add_date_filter": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "addControl",
+       "parentKey": "K49",
+       "nodeKey": "W93",
+       "ctlKey": "W94",
+       "isUC": true,
+       "unitType": 12,
+       "unitId": "DATE",
+       "targetKeys": [
+        "K33"
+       ],
+       "ctlType": 1,
+       "gpType": 1,
+       "isParameterSelector": false
+      },
+      {
+       "act": "format",
+       "unitType": 111,
+       "keyContext": "1\u001eW93\u001eW94",
+       "formatType": 1,
+       "format": {
+        "FormattingSelector": {
+         "Style": 11
+        },
+        "FormattingAppearance": {
+         "Name": "Order Date"
+        }
+       }
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS0"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "setSelectorExpression",
+       "keyContext": "1\u001eW93\u001eW94",
+       "ctlType": 1,
+       "objId": "DATE",
+       "objType": 12,
+       "expFunction": 17,
+       "expFunctionType": 1,
+       "include": true,
+       "qt": 0,
+       "unset": false,
+       "partialUpdate": {
+        "selectors": [
+         "W94"
+        ]
+       },
+       "expConstants": "1/1/2025\u001e12/31/2025",
+       "dataType": 14,
+       "fid": "FORM"
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS1"
+    }
+   }
+  ],
+  "result": null
+ },
+ "add_metric_filter_slider": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "addControl",
+       "parentKey": "K49",
+       "nodeKey": "W91",
+       "ctlKey": "W92",
+       "isUC": true,
+       "unitType": 4,
+       "unitId": "PR",
+       "targetKeys": [
+        "K33"
+       ],
+       "ctlType": 1,
+       "gpType": 1,
+       "isParameterSelector": false
+      },
+      {
+       "act": "format",
+       "unitType": 111,
+       "keyContext": "1\u001eW91\u001eW92",
+       "formatType": 1,
+       "format": {
+        "FormattingSelector": {
+         "Style": 7
+        },
+        "FormattingAppearance": {
+         "Name": "Profit Ratio"
+        }
+       }
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS0"
+    }
+   }
+  ],
+  "result": null
+ },
+ "add_metric_filter_between": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "addControl",
+       "parentKey": "K49",
+       "nodeKey": "W91",
+       "ctlKey": "W92",
+       "isUC": true,
+       "unitType": 4,
+       "unitId": "PR",
+       "targetKeys": [
+        "K33"
+       ],
+       "ctlType": 1,
+       "gpType": 1,
+       "isParameterSelector": false
+      },
+      {
+       "act": "format",
+       "unitType": 111,
+       "keyContext": "1\u001eW91\u001eW92",
+       "formatType": 1,
+       "format": {
+        "FormattingSelector": {
+         "Style": 8
+        },
+        "FormattingAppearance": {
+         "Name": "Profit Ratio"
+        },
+        "FormattingOrder": {
+         "ZIndex": 1
+        }
+       }
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS0"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "setSelectorExpression",
+       "keyContext": "1\u001eW91\u001eW92",
+       "ctlType": 1,
+       "objId": "PR",
+       "objType": 4,
+       "expFunction": 17,
+       "expFunctionType": 1,
+       "include": true,
+       "qt": 0,
+       "unset": false,
+       "partialUpdate": {
+        "selectors": [
+         "W92"
+        ]
+       },
+       "expConstants": "-0.5\u001e0.5",
+       "dataType": 5
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS1"
+    }
+   }
+  ],
+  "result": null
+ },
+ "add_metric_filter_rank": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "addControl",
+       "parentKey": "K49",
+       "nodeKey": "W91",
+       "ctlKey": "W92",
+       "isUC": true,
+       "unitType": 4,
+       "unitId": "PR",
+       "targetKeys": [
+        "K33"
+       ],
+       "ctlType": 1,
+       "gpType": 1,
+       "isParameterSelector": false
+      },
+      {
+       "act": "format",
+       "unitType": 111,
+       "keyContext": "1\u001eW91\u001eW92",
+       "formatType": 1,
+       "format": {
+        "FormattingSelector": {
+         "Style": 7
+        },
+        "FormattingAppearance": {
+         "Name": "Top"
+        }
+       }
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS0"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "setSelectorExpression",
+       "keyContext": "1\u001eW91\u001eW92",
+       "ctlType": 1,
+       "objId": "PR",
+       "objType": 4,
+       "expFunction": 1,
+       "expFunctionType": 3,
+       "include": true,
+       "qt": 3,
+       "unset": false,
+       "partialUpdate": {
+        "selectors": [
+         "W92"
+        ]
+       },
+       "expConstants": "25%",
+       "dataType": 5
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS1"
+    }
+   }
+  ],
+  "result": null
+ },
+ "add_metric_filter_exclude": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "addControl",
+       "parentKey": "K49",
+       "nodeKey": "W91",
+       "ctlKey": "W92",
+       "isUC": true,
+       "unitType": 4,
+       "unitId": "PR",
+       "targetKeys": [
+        "K33"
+       ],
+       "ctlType": 1,
+       "gpType": 1,
+       "isParameterSelector": false
+      },
+      {
+       "act": "format",
+       "unitType": 111,
+       "keyContext": "1\u001eW91\u001eW92",
+       "formatType": 1,
+       "format": {
+        "FormattingSelector": {
+         "Style": 7
+        },
+        "FormattingAppearance": {
+         "Name": "Sales"
+        }
+       }
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS0"
+    }
+   },
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "setSelectorExpression",
+       "keyContext": "1\u001eW91\u001eW92",
+       "ctlType": 1,
+       "objId": "PR",
+       "objType": 4,
+       "expFunction": 9,
+       "expFunctionType": 1,
+       "include": false,
+       "qt": 0,
+       "unset": false,
+       "partialUpdate": {
+        "selectors": [
+         "W92"
+        ]
+       },
+       "expConstants": "100",
+       "dataType": 5
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS1"
+    }
+   }
+  ],
+  "result": null
+ },
+ "add_metric_filter_bad_op": {
+  "calls": [
+   {
+    "edit": {
+     "actions": [
+      {
+       "act": "addControl",
+       "parentKey": "K49",
+       "nodeKey": "W91",
+       "ctlKey": "W92",
+       "isUC": true,
+       "unitType": 4,
+       "unitId": "PR",
+       "targetKeys": [
+        "K33"
+       ],
+       "ctlType": 1,
+       "gpType": 1,
+       "isParameterSelector": false
+      },
+      {
+       "act": "format",
+       "unitType": 111,
+       "keyContext": "1\u001eW91\u001eW92",
+       "formatType": 1,
+       "format": {
+        "FormattingSelector": {
+         "Style": 7
+        },
+        "FormattingAppearance": {
+         "Name": "Sales"
+        }
+       }
+      }
+     ],
+     "nodes": [
+      "K46"
+     ],
+     "rwb": "BS0"
+    }
+   }
+  ],
+  "result": {
+   "error": "Unknown operator ~"
+  }
  }
 }

@@ -8,8 +8,8 @@ Nothing is saved until the last step, so a failure part way leaves nothing behin
 import time
 
 from .constants import KPI_ZONE, METRIC_NAMES, VIS, ZONE, chart_look
-from .spec import (REUSABLE, Names, SpecError, _as_list, check_data, check_structure, expand_kpi_notes, number_formats,
-                   zone_kind)
+from .spec import (FILTER_STYLES, REUSABLE, Names, SpecError, _as_list, check_data, check_structure, date_form,
+                   expand_kpi_notes, geo_forms, number_formats, zone_kind)
 from .transport import StrategyError
 from .util import bgr
 
@@ -138,6 +138,9 @@ class Builder:
         for pg in sp['pages']:
             self._phase(f'page {pg["id"]}: items')
             self._build_page(pg, defaults[pg['id']])
+        if sp.get('filters'):
+            self._phase('filters')
+            self._filters(sp['filters'])
         for nf in number_formats(sp):
             self._phase('number formats')
             self._step('number_formats', lambda: s.number_format([self.names.metric(m) for m in nf['metrics']],
@@ -184,7 +187,7 @@ class Builder:
                 self.keys[it['id']] = {'key': key, 'page': pk, 'type': typ}
                 viz_keys.append(key)
                 self._step(f'item {it["id"]}', lambda: self._viz(it, key, pk, None))
-            elif typ in REUSABLE or typ == 'donut':
+            elif typ in REUSABLE or typ in ('donut', 'map'):
                 key = self._alloc()
                 self.keys[it['id']] = {'key': key, 'page': pk, 'type': typ}
                 viz_keys.append(key)
@@ -280,7 +283,10 @@ class Builder:
                 s.insert_chart(key, vis, layout, pk)
             zones = dict(it['zones'])
             fields = self._zone_fields(zones)
-            if it['vis'] in ('clusteredBar', 'clusteredHbar'):   # 2+ metrics side by side: Metric Names on both zones
+            # 2+ metrics side by side (clustered bars) or stacked in one area (not one pane each; reference/map-catalog.md):
+            # Metric Names on both Color By and Break By.
+            if it['vis'] in ('clusteredBar', 'clusteredHbar') or (
+                    it['vis'] == 'areaStacked' and len(_as_list(zones.get('yAxis'))) > 1):
                 for z in ('colorBy', 'breakBy'):
                     if z not in zones:
                         fields.append({'zoneId': ZONE[z], 'unitId': METRIC_NAMES, 'unitType': 4})
@@ -322,6 +328,16 @@ class Builder:
             if it.get('metric_colors'):
                 s.metric_colors({N.metric(m): c for m, c in it['metric_colors'].items()}, key)
             self._reference_lines(it, key, kw['metrics'][0])
+        elif typ == 'map':   # reference/map-catalog.md
+            geo = N.attribute(it['geo'])
+            lat, lng = geo_forms(N.attributes[it['geo'].split(':', 1)[-1]]) or (None, None)
+            s.insert_map(key, layout, ds, geo, lat_form=lat, lng_form=lng, page_key=pk,
+                         color_by=N.metric(it['color_by']) if it.get('color_by') else None,
+                         size_by=N.metric(it['size_by']) if it.get('size_by') else None,
+                         tooltip=[N.metric(m) for m in it.get('tooltip') or []], type=it.get('data_points', 'bubble'),
+                         layer_name=it.get('layer_name', 'Layer 1'), boundary=it.get('boundary', ''),
+                         zoom=it.get('zoom'), center=it.get('center'), legend=it.get('legend', True),
+                         bands=it.get('bands'), props=it.get('props'))
         elif typ == 'donut':
             s.insert_donut(key, layout, ds, N.metric(it['metric']), N.attribute(it['slice']), page_key=pk,
                            color_by=N.attribute(it['color_by']) if it.get('color_by') else None,
@@ -329,6 +345,45 @@ class Builder:
                            break_by=N.attribute(it['break_by']) if it.get('break_by') else None,
                            colors=it.get('colors'), props=it.get('props'))
         self._viz_common(it, key)
+
+    def _filters(self, filters):
+        """The chapter filter panel, top to bottom in list order (reference/filter-catalog.md). A filter that narrows
+        others (cascade_to) is added after them, since its target must exist; the panel order comes from `order`."""
+        s, N = self.s, self.names
+        keys = [(self._alloc(), self._alloc()) for _ in filters]
+        node_of = {f['attribute']: keys[i][0] for i, f in enumerate(filters) if f.get('attribute') and not f.get('date')}
+        done, order = set(), []
+
+        def visit(i, path=()):
+            if i in done:
+                return
+            if i in path:
+                raise BuildError('filters', ValueError('cascade_to goes round in a circle'))
+            for c in filters[i].get('cascade_to') or []:
+                visit(next(j for j, g in enumerate(filters) if g.get('attribute') == c and not g.get('date')), (*path, i))
+            done.add(i)
+            order.append(i)
+        for i in range(len(filters)):
+            visit(i)
+        for i in order:
+            f, (node, ctl) = filters[i], keys[i]
+            name = f.get('name') or f.get('attribute') or f.get('metric')
+            if f.get('metric'):
+                self._step(f'filter {name}', lambda: s.add_metric_filter(
+                    N.metric(f['metric']), name, style=f.get('style', 'slider'), condition=f.get('condition'),
+                    include=f.get('include', True), node_key=node, ctl_key=ctl, order=i))
+            elif f.get('date'):
+                d = f['date']
+                attr = N.attributes[f['attribute'].split(':', 1)[-1]]
+                kw = ({'preset': d['preset']} if 'preset' in d else {'fn': 8, 'value': d['after']} if 'after' in d
+                      else {'fn': 17, 'value': '\u001e'.join(d['between'])})
+                self._step(f'filter {name}', lambda: s.add_date_filter(attr['id'], date_form(attr), name, node_key=node,
+                                                                        ctl_key=ctl, **kw))
+            else:
+                self._step(f'filter {name}', lambda: s.add_chapter_filter(
+                    N.attribute(f['attribute']), name, f.get('selected') or [], node, ctl,
+                    style=FILTER_STYLES[f.get('style', 'search_box')], order=i,
+                    cascade_to=[node_of[c] for c in f.get('cascade_to') or []]))
 
     def _grid(self, it, g, pk):
         N = self.names
@@ -464,6 +519,12 @@ class Builder:
                 out.append((iid, key, ok, detail))
             except StrategyError as e:
                 out.append((iid, key, False, str(e)[:160]))
+        if self.spec.get('filters'):
+            got = [f.get('name') for f in (self.conn.api('GET', f'/v2/dossiers/{d}/definition') or {})
+                   .get('chapters', [{}])[0].get('filters', [])]
+            for f in self.spec['filters']:
+                name = f.get('name') or f.get('attribute') or f.get('metric')
+                out.append((f'filter {name}', '-', name in got, 'in the filter panel' if name in got else 'missing'))
         if self.spec.get('auto_summary', True):
             units = {}
             for l in s2.server_json()['defn']['layouts']:

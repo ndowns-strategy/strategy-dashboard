@@ -566,7 +566,7 @@
      "header": 2
     },
     {
-     "text": "Clarity \u2013 for every \u201cdecision\u201d, 100% \u2713",
+     "text": "Clarity – for every “decision”, 100% ✓",
      "italic": true,
      "underline": true,
      "strike": true
@@ -1426,5 +1426,301 @@
    ],
    "percent"
   ]
+ },
+ {
+  "name": "insert_mapbox",
+  "js": "insertMapbox",
+  "opts": {
+   "newKey": "W70",
+   "layout": {
+    "t": "b",
+    "o": "h",
+    "children": [
+     {
+      "t": "c",
+      "k": "K52",
+      "l": 50
+     },
+     {
+      "t": "c",
+      "k": "W70",
+      "l": 50
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "insert_map_bubble",
+  "js": "insertMap",
+  "opts": {
+   "newKey": "W70",
+   "layout": {
+    "t": "b",
+    "o": "h",
+    "children": [
+     {
+      "t": "c",
+      "k": "K52",
+      "l": 50
+     },
+     {
+      "t": "c",
+      "k": "W70",
+      "l": 50
+     }
+    ]
+   },
+   "datasetId": "DS",
+   "geo": "GEO",
+   "latForm": "LAT",
+   "lngForm": "LNG",
+   "colorBy": "PR",
+   "sizeBy": "SALES",
+   "tooltip": [
+    "QTY"
+   ],
+   "layerName": "Cities",
+   "zoom": 3.3,
+   "center": [
+    -96.5,
+    38.5
+   ],
+   "bands": [
+    {
+     "color": "#9E3A1E",
+     "ceil": -0.3
+    },
+    {
+     "color": "#F39437",
+     "flr": -0.3,
+     "ceil": 0
+    },
+    {
+     "color": "#86BCE0",
+     "flr": 0,
+     "ceil": 0.3
+    },
+    {
+     "color": "#24527F",
+     "flr": 0.3
+    }
+   ]
+  }
+ },
+ {
+  "name": "insert_map_area",
+  "js": "insertMap",
+  "opts": {
+   "newKey": "W70",
+   "layout": {
+    "t": "b",
+    "o": "h",
+    "children": [
+     {
+      "t": "c",
+      "k": "K52",
+      "l": 50
+     },
+     {
+      "t": "c",
+      "k": "W70",
+      "l": 50
+     }
+    ]
+   },
+   "datasetId": "DS",
+   "geo": "STATE",
+   "colorBy": "PR",
+   "type": "area",
+   "boundary": "adm1",
+   "legend": false,
+   "zoom": 4,
+   "props": {
+    "LegendPosition": "2"
+   }
+  }
+ },
+ {
+  "name": "insert_map_tooltips",
+  "js": "insertMap",
+  "opts": {
+   "newKey": "W70",
+   "layout": {
+    "t": "b",
+    "o": "h",
+    "children": [
+     {
+      "t": "c",
+      "k": "K52",
+      "l": 50
+     },
+     {
+      "t": "c",
+      "k": "W70",
+      "l": 50
+     }
+    ]
+   },
+   "datasetId": "DS",
+   "geo": "GEO",
+   "latForm": "LAT",
+   "lngForm": "LNG",
+   "tooltip": [
+    "A1",
+    "A2"
+   ]
+  }
+ },
+ {
+  "name": "insert_map_bad_type",
+  "js": "insertMap",
+  "opts": {
+   "newKey": "W70",
+   "layout": {
+    "t": "b",
+    "o": "h",
+    "children": [
+     {
+      "t": "c",
+      "k": "K52",
+      "l": 50
+     },
+     {
+      "t": "c",
+      "k": "W70",
+      "l": 50
+     }
+    ]
+   },
+   "datasetId": "DS",
+   "geo": "GEO",
+   "type": "marker"
+  }
+ },
+ {
+  "name": "form_display",
+  "js": "formDisplay",
+  "args": [
+   "W70",
+   "GEO"
+  ],
+  "opts": {
+   "add": [
+    "LAT",
+    "LNG"
+   ],
+   "remove": [
+    "ID"
+   ],
+   "unitPos": 1
+  }
+ },
+ {
+  "name": "add_chapter_filter",
+  "js": "addChapterFilter",
+  "args": [
+   "ATTR",
+   "Region"
+  ]
+ },
+ {
+  "name": "add_chapter_filter_full",
+  "js": "addChapterFilter",
+  "args": [
+   "ATTR",
+   "Category",
+   [
+    "Furniture",
+    [
+     "20260718",
+     "7/18/2026"
+    ]
+   ],
+   "W86",
+   "W87"
+  ],
+  "opts": {
+   "style": 0,
+   "cascadeTo": [
+    "W90"
+   ],
+   "order": 2
+  }
+ },
+ {
+  "name": "add_date_filter",
+  "js": "addDateFilter",
+  "opts": {
+   "attrId": "DATE",
+   "formId": "FORM",
+   "name": "Order Date",
+   "fn": 17,
+   "value": "1/1/2025\u001e12/31/2025",
+   "nodeKey": "W93",
+   "ctlKey": "W94"
+  }
+ },
+ {
+  "name": "add_metric_filter_slider",
+  "js": "addMetricFilter",
+  "opts": {
+   "metricId": "PR",
+   "name": "Profit Ratio"
+  }
+ },
+ {
+  "name": "add_metric_filter_between",
+  "js": "addMetricFilter",
+  "opts": {
+   "metricId": "PR",
+   "name": "Profit Ratio",
+   "style": "qualification",
+   "condition": {
+    "op": "between",
+    "value": [
+     -0.5,
+     0.5
+    ]
+   },
+   "order": 1
+  }
+ },
+ {
+  "name": "add_metric_filter_rank",
+  "js": "addMetricFilter",
+  "opts": {
+   "metricId": "PR",
+   "name": "Top",
+   "condition": {
+    "rank": "highest%",
+    "value": 25
+   }
+  }
+ },
+ {
+  "name": "add_metric_filter_exclude",
+  "js": "addMetricFilter",
+  "opts": {
+   "metricId": "PR",
+   "name": "Sales",
+   "condition": {
+    "op": ">=",
+    "value": 100
+   },
+   "include": false
+  }
+ },
+ {
+  "name": "add_metric_filter_bad_op",
+  "js": "addMetricFilter",
+  "opts": {
+   "metricId": "PR",
+   "name": "Sales",
+   "condition": {
+    "op": "~",
+    "value": 1
+   }
+  }
  }
 ]

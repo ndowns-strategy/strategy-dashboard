@@ -43,6 +43,7 @@
 //               insertBubble (bubble / scatter: two metric axes, Break By, optional Size By, tooltip metrics),
 //               insertSankey (Sankey Diagram: 2+ level attributes, one flow metric),
 //               insertHeatmap (Heat Map: grouping attributes, Color By + Size By metrics, percentile color bands),
+//               insertMap (Map: bubbles at a lat/long attribute, Color By + Size By, value color bands; insertMapbox is the bare widget),
 //               insertKpi / toIconicKpi (Iconic KPI) + iconicKpiLook (icon, tooltip, trend shape, previous value label,
 //               reference line, change indicator; several metrics: name and value only, layout, columns, background)
 //               + kpiCardFormats (per-card background, icon) + setKpiIcon; insertCustomVis ('AutoNarratives'), addNarratives, titleBar
@@ -146,6 +147,16 @@ const MICROCHART_DEFAULTS = {
 const SELECTOR_STYLE = { dropDown: 0, slider: 1, listBox: 2, radio: 3, checkBoxes: 4, buttonBar: 5, linkBar: 6, searchBox: 9 };
 const MAP_ZONE = { geo: 12, colorBy: 7, sizeBy: 8, tooltip: 9, latitude: 17, longitude: 18, geometry: 21 };
 const MAPBOX_CLASS = 'com.microstrategy.web.vf.viewer.MapboxApplicationViewer';
+// Map widget props as the editor writes them (read 2026-12-01 from an editor-built map; reference/map-catalog.md).
+// insertMap fills the ids (ga, lat, lng, cmt, smt, tooltip) and the look; the rest are the editor's defaults.
+const MAP_DEFAULTS = { gtp: '2', lm: '1', LegendPosition: '3', showLegend: 'true', clgd: '1', ls: 'true', bmt: '4', lx: '0',
+  ln: 'Layer 1', ih: '0', cr: '50', cmz: '22', lang: '{name_en}', ts: 'true', dv: 'mapbox://styles/microstrategy/ck9i5q6ja1hsv1jphvxmqzrt5',
+  rosa: '0', kzp: 'true', ga: '', gmt: '', lat: '', lng: '', cmt: '', smt: '', slc: '', amt: '', tooltip: '', th: '1',
+  dlFntFml: 'Open Sans', elx: '0', mlb: 'true', mlbt: 'false', shapeLineStyle: '1', dlShw: '0', dlShwAll: 'false', dlFntSz: '10pt',
+  dlFntStyle: '0', dlFntClr: '0', dlFntHaloClr: 'white', af: '1', ftFgGrpA: '1', mtp: '', mc: '', shapeLineClr: '#FFFFFF', lid: '',
+  lgds: '{"w":-1,"h":-1,"ch":-1}', mz: '3.3', mp: '{"lng":-96.5,"lat":38.5}', mbr: '0', mpt: '0', maxst: '1', minst: '1' };
+// Data Points > Type (gtp). Marker's value has not been read yet.
+const MAP_TYPE = { bubble: '2', area: '3' };
 // Heat Map (treemap of rectangles; reference/heatmap-catalog.md): Grouping = one or more attributes (nested), Color By and
 // Size By = one metric each. Widget type 2 (EnumWidgetTypes.HEATMAP), style VIHeatMapVisualizationStyle.
 const HEATMAP_ZONE = { grouping: 11, colorBy: 7, sizeBy: 8, tooltip: 9 };
@@ -1339,6 +1350,30 @@ function client(token, projectId) {
               IPhoneVisualization: '', IPadVisualization: '', APhoneVisualization: '', ATabletVisualization: '', ReturnBinaryResult: false },
             FormattingWidget: { ClassName: MAPBOX_CLASS, Enable: 1, WidgetProps: '<props><widgetProps><fmt></fmt></widgetProps></props>' } } },
           { act: 'changeGridDisplayMode', nodeKey: newKey, displayMode: 1 }], [newKey]);
+      },
+      // A complete Map (reference/map-catalog.md), verified 2026-12-01: bubbles at each element of `geo`, which must have
+      // Latitude and Longitude forms (latForm / lngForm: their form ids). All four are needed or no points draw: geo on
+      // Geo, the forms on the Lat / Long zones (unit type 21), the forms shown in the template, and the ids in the widget
+      // props. colorBy / sizeBy: metric ids; tooltip: more metric ids. type 'bubble' or 'area' (with boundary, e.g. 'adm1'
+      // states). zoom / center [lng, lat]: the starting view. bands: value thresholds on colorBy ([{color, flr, ceil}],
+      // flr / ceil in metric units), the only way to get custom colors. props: raw widget props, win over everything.
+      async insertMap({ newKey, pageKey = 'K53', protoKey = 'K51', layout, datasetId, geo, latForm, lngForm, colorBy, sizeBy,
+        tooltip = [], type = 'bubble', layerName = 'Layer 1', boundary = '', zoom, center, legend = true, bands, props = {} }) {
+        if (!MAP_TYPE[type]) throw new Error('type must be one of ' + Object.keys(MAP_TYPE).join(', '));
+        await s.insertMapbox({ newKey, pageKey, protoKey, layout });
+        const tips = sizeBy ? [sizeBy, ...tooltip] : tooltip;
+        await s.fillZones(newKey, datasetId, [
+          { zoneId: MAP_ZONE.geo, unitId: geo, unitType: 12 },
+          ...(latForm ? [{ zoneId: MAP_ZONE.latitude, unitId: latForm, unitType: 21 }, { zoneId: MAP_ZONE.longitude, unitId: lngForm, unitType: 21 }] : []),
+          ...(colorBy ? [{ zoneId: MAP_ZONE.colorBy, unitId: colorBy, unitType: 4 }] : []),
+          ...(sizeBy ? [{ zoneId: MAP_ZONE.sizeBy, unitId: sizeBy, unitType: 4 }] : []),
+          ...tips.map((id, i) => ({ zoneId: MAP_ZONE.tooltip, unitId: id, unitType: 4, unitPos: tips.length > 1 ? i + 1 : 0 }))]);
+        if (latForm) await s.formDisplay(newKey, geo, { add: [latForm, lngForm], unitPos: 1 });
+        await s.setWidgetProps(newKey, MAPBOX_CLASS, { ...MAP_DEFAULTS, gtp: MAP_TYPE[type], ln: layerName, lid: boundary,
+          ga: geo, lat: latForm || '', lng: lngForm || '', cmt: colorBy || '', smt: sizeBy || '', tooltip: tips.join(''),
+          showLegend: String(!!legend), ...(zoom != null ? { mz: String(zoom) } : {}),
+          ...(center ? { mp: JSON.stringify({ lng: center[0], lat: center[1] }) } : {}), ...props });
+        if (bands && bands.length) await s.metricThresholds(newKey, colorBy, bands, 'value');
       },
       // ---- Native KPI family (captured from the editor's KPI gallery 2026-11-10; see reference/kpi-catalog.md) ----
       // KPI card (KPICardVisualizationStyle). Zones: KPI_ZONE.metric 19, .trend 20 (sparkline + previous period), .breakBy 5.

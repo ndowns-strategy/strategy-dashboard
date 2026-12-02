@@ -19,6 +19,20 @@ DONUT_LABEL = {'value': 2, 'text': 4, 'textAndValue': 6}
 SELECTOR_STYLE = {'dropDown': 0, 'slider': 1, 'listBox': 2, 'radio': 3, 'checkBoxes': 4, 'buttonBar': 5, 'linkBar': 6,
                   'searchBox': 9}
 
+# Map (Mapbox; reference/map-catalog.md). Mirrors MAP_ZONE, MAP_DEFAULTS and MAP_TYPE in the JS client.
+MAP_ZONE = {'geo': 12, 'colorBy': 7, 'sizeBy': 8, 'tooltip': 9, 'latitude': 17, 'longitude': 18, 'geometry': 21}
+MAPBOX_CLASS = 'com.microstrategy.web.vf.viewer.MapboxApplicationViewer'
+MAP_DEFAULTS = {
+    'gtp': '2', 'lm': '1', 'LegendPosition': '3', 'showLegend': 'true', 'clgd': '1', 'ls': 'true', 'bmt': '4', 'lx': '0',
+    'ln': 'Layer 1', 'ih': '0', 'cr': '50', 'cmz': '22', 'lang': '{name_en}', 'ts': 'true',
+    'dv': 'mapbox://styles/microstrategy/ck9i5q6ja1hsv1jphvxmqzrt5', 'rosa': '0', 'kzp': 'true', 'ga': '', 'gmt': '',
+    'lat': '', 'lng': '', 'cmt': '', 'smt': '', 'slc': '', 'amt': '', 'tooltip': '', 'th': '1', 'dlFntFml': 'Open Sans',
+    'elx': '0', 'mlb': 'true', 'mlbt': 'false', 'shapeLineStyle': '1', 'dlShw': '0', 'dlShwAll': 'false',
+    'dlFntSz': '10pt', 'dlFntStyle': '0', 'dlFntClr': '0', 'dlFntHaloClr': 'white', 'af': '1', 'ftFgGrpA': '1',
+    'mtp': '', 'mc': '', 'shapeLineClr': '#FFFFFF', 'lid': '', 'lgds': '{"w":-1,"h":-1,"ch":-1}', 'mz': '3.3',
+    'mp': '{"lng":-96.5,"lat":38.5}', 'mbr': '0', 'mpt': '0', 'maxst': '1', 'minst': '1'}
+MAP_TYPE = {'bubble': '2', 'area': '3'}   # Data Points > Type (gtp); Marker not read yet
+
 GRAPH_MATRIX_CLASS = 'com.microstrategy.flex.viewer.GraphMatrixViewer'
 KPI_CARD_CLASS = 'com.microstrategy.web.vf.viewer.KPICardApplicationViewer'
 CUSTOM_VIS_CLASS = 'com.microstrategy.web.vf.viewer.CustomVisApplicationViewer'

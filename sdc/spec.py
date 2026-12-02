@@ -9,9 +9,10 @@ lists, attributes and metrics looked up separately (a dataset can have both with
 """
 import re
 
-from .constants import KPI_ALIGN, KPI_CHANGE, KPI_LAYOUT, LEADER_LINE, LEGEND_SHAPES, LEGEND_SLOT, TREND_SHAPES, VIS, ZONE
+from .constants import (KPI_ALIGN, KPI_CHANGE, KPI_LAYOUT, LEADER_LINE, LEGEND_SHAPES, LEGEND_SLOT, MAP_TYPE, TREND_SHAPES,
+                        VIS, ZONE)
 
-VIZ_TYPES = {'kpi_card', 'iconic_kpi', 'chart', 'line', 'donut', 'narrative', 'grid'}   # grid = Grid (Modern), always
+VIZ_TYPES = {'kpi_card', 'iconic_kpi', 'chart', 'line', 'donut', 'narrative', 'grid', 'map'}   # grid = Grid (Modern), always
 FIELD_TYPES = {'text', 'rich_text', 'image', 'shape'}
 REUSABLE = {'kpi_card', 'iconic_kpi', 'chart', 'line'}   # can become a page's default visualization in place
 METRIC_ONLY_ZONES = {'angle', 'sizeBy'}
@@ -245,6 +246,133 @@ def check_chart_look(w, it):
     return p
 
 
+MAP_FIELDS = {'geo', 'color_by', 'size_by', 'tooltip', 'data_points', 'layer_name', 'boundary', 'zoom', 'center', 'legend',
+              'bands', 'props'}
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def check_map(w, it):
+    """Map item fields (reference/map-catalog.md)."""
+    p = []
+    if not it.get('geo'):
+        p.append(f'{w}: "geo" (the attribute the points or areas sit on) is required')
+    dp = it.get('data_points', 'bubble')
+    if dp not in MAP_TYPE:
+        p.append(f'{w}: data_points must be one of {", ".join(MAP_TYPE)} (marker is not supported yet)')
+    if dp == 'area' and not it.get('boundary'):
+        p.append(f'{w}: data_points "area" needs a "boundary" layer, e.g. "adm1" (states) or "pos4" (zip codes)')
+    if it.get('tooltip') is not None and not (isinstance(it['tooltip'], list) and all(isinstance(t, str) for t in it['tooltip'])):
+        p.append(f'{w}: tooltip must be a list of metric names')
+    if it.get('zoom') is not None and not (_num(it['zoom']) and 0 <= it['zoom'] <= 22):
+        p.append(f'{w}: zoom must be a number from 0 to 22 (about 3.3 shows the lower 48 states)')
+    c = it.get('center')
+    if c is not None and not (isinstance(c, list) and len(c) == 2 and all(_num(v) for v in c)
+                              and -180 <= c[0] <= 180 and -90 <= c[1] <= 90):
+        p.append(f'{w}: center must be [longitude, latitude], e.g. [-96.5, 38.5]')
+    if it.get('legend') is not None and not isinstance(it['legend'], bool):
+        p.append(f'{w}: legend must be true or false')
+    bands = it.get('bands')
+    if bands is not None:
+        if not it.get('color_by'):
+            p.append(f'{w}: bands color the "color_by" metric, so it needs one')
+        if not (isinstance(bands, list) and bands and all(
+                isinstance(b, dict) and isinstance(b.get('color'), str) and re.fullmatch(r'#[0-9A-Fa-f]{6}', b['color'])
+                and set(b) <= {'color', 'flr', 'ceil'} and all(_num(b[k]) for k in ('flr', 'ceil') if k in b)
+                for b in bands)):
+            p.append(f'{w}: bands must be [{{"color": "#rrggbb", "flr", "ceil"}}, ...] with flr / ceil in metric units')
+    if it.get('props') is not None and not isinstance(it['props'], dict):
+        p.append(f'{w}: props must be an object of widget props')
+    for k in ('data_labels', 'leader_lines', 'marker_size'):
+        if it.get(k) is not None:
+            p.append(f'{w}: {k} does not apply to a map')
+    return p
+
+
+FILTER_STYLES = {'drop_down': 0, 'slider': 1, 'list_box': 2, 'radio': 3, 'check_boxes': 4, 'button_bar': 5,
+                 'link_bar': 6, 'search_box': 9}
+METRIC_FILTER_STYLES = ('slider', 'qualification')
+METRIC_OPS = ('=', '<>', '>', '<', '>=', '<=', 'between', 'not between', 'in', 'not in', 'is null', 'is not null')
+METRIC_RANKS = ('highest', 'lowest', 'highest%', 'lowest%')
+DATE_KEYS = ('preset', 'after', 'between')
+
+
+def check_filters(spec):
+    """Top-level "filters": the chapter filter panel (reference/filter-catalog.md), top to bottom."""
+    fs = spec.get('filters')
+    if fs is None:
+        return []
+    if not isinstance(fs, list):
+        return ['spec: filters must be a list']
+    p = []
+    attrs = [f.get('attribute') for f in fs if isinstance(f, dict) and not f.get('date')]   # element filters
+    for i, f in enumerate(fs):
+        w = f'filter {i + 1}'
+        if not isinstance(f, dict):
+            p.append(f'{w}: must be an object')
+            continue
+        w = f'filter {i + 1} ({f.get("attribute") or f.get("metric")!r})'
+        if bool(f.get('attribute')) == bool(f.get('metric')):
+            p.append(f'{w}: give exactly one of "attribute" or "metric"')
+            continue
+        known = {'attribute', 'metric', 'name', 'style', 'selected', 'cascade_to', 'date', 'condition', 'include'}
+        if set(f) - known:
+            p.append(f'{w}: unknown field(s) {sorted(set(f) - known)}')
+        if f.get('name') is not None and not isinstance(f['name'], str):
+            p.append(f'{w}: name must be text')
+        if f.get('attribute'):
+            for k in ('condition', 'include'):
+                if k in f:
+                    p.append(f'{w}: "{k}" is for metric filters')
+            d = f.get('date')
+            if d is not None:
+                if not isinstance(d, dict) or len([k for k in DATE_KEYS if k in d]) != 1 or set(d) - set(DATE_KEYS):
+                    p.append(f'{w}: date must be {{"preset": "ytd"}}, {{"after": "1/1/2025"}} or '
+                             f'{{"between": ["1/1/2025", "12/31/2025"]}}')
+                elif 'between' in d and not (isinstance(d['between'], list) and len(d['between']) == 2):
+                    p.append(f'{w}: date.between must be two dates')
+                for k in ('style', 'selected', 'cascade_to'):
+                    if k in f:
+                        p.append(f'{w}: "{k}" does not apply to a date qualification filter')
+                continue
+            if f.get('style') is not None and f['style'] not in FILTER_STYLES:
+                p.append(f'{w}: style must be one of {", ".join(FILTER_STYLES)}')
+            if f.get('selected') is not None and not isinstance(f['selected'], list):
+                p.append(f'{w}: selected must be a list of element ids')
+            for c in f.get('cascade_to') or []:
+                if c not in attrs or c == f['attribute']:
+                    p.append(f'{w}: cascade_to {c!r} is not another element filter in this list')
+        else:
+            for k in ('selected', 'cascade_to', 'date'):
+                if k in f:
+                    p.append(f'{w}: "{k}" is for attribute filters')
+            if f.get('style', 'slider') not in METRIC_FILTER_STYLES:
+                p.append(f'{w}: a metric filter\'s style must be "slider" or "qualification"')
+            if f.get('include') is not None and not isinstance(f['include'], bool):
+                p.append(f'{w}: include must be true or false (false = Exclude)')
+            c = f.get('condition')
+            if c is not None:
+                if not isinstance(c, dict):
+                    p.append(f'{w}: condition must be {{"op", "value"}} or {{"rank", "value"}}')
+                elif c.get('rank') is not None:
+                    if c['rank'] not in METRIC_RANKS or not _num(c.get('value')):
+                        p.append(f'{w}: a rank condition is {{"rank": {"|".join(METRIC_RANKS)}, "value": <number>}}')
+                    if f.get('include') is False:
+                        p.append(f'{w}: exclude does not work with rank; use the opposite rank (highest <-> lowest)')
+                elif c.get('op') not in METRIC_OPS:
+                    p.append(f'{w}: condition op must be one of {", ".join(METRIC_OPS)}')
+                elif c['op'] in ('between', 'not between') and not (
+                        isinstance(c.get('value'), list) and len(c['value']) == 2 and all(_num(v) for v in c['value'])):
+                    p.append(f'{w}: {c["op"]} needs "value": [low, high]')
+    seen = [f['attribute'] for f in fs if isinstance(f, dict) and f.get('attribute') and not f.get('date')]
+    for a in sorted(set(seen)):
+        if seen.count(a) > 1:   # cascade_to names element filters by attribute, so each may appear once
+            p.append(f'filters: {a!r} has more than one element filter')
+    return p
+
+
 class SpecError(ValueError):
     def __init__(self, problems):
         super().__init__('\n'.join(problems))
@@ -333,6 +461,7 @@ def check_structure(spec):
             p.append(f'spec: derived_metrics[{i}] needs "name" and "formula" (and an optional "format")')
         elif '"' in dm['name'] or '[' in dm['name']:
             p.append(f'spec: derived_metrics[{i}] name must not contain quotes or brackets')
+    p += check_filters(spec)
     page_ids = [pg.get('id') for pg in pages]
     ids = {}
     for pg in pages:
@@ -373,11 +502,14 @@ def check_structure(spec):
                         p.append(f'{w}: unknown zone {z!r} (zones: {sorted(ZONE)})')
                 if not it.get('zones'):
                     p.append(f'{w}: "zones" is required')
+            if typ == 'map':
+                p += check_map(w, it)
             if typ == 'iconic_kpi':
                 p += check_iconic_kpi(w, it)
             elif typ in VIZ_TYPES and it.get('title_format') is not None:
                 p += check_title_format(w, it['title_format'])
-            p += check_chart_look(w, it)
+            if typ != 'map':   # a map's legend is true / false, checked in check_map
+                p += check_chart_look(w, it)
             if it.get('reference_lines'):
                 if typ not in ('chart', 'line'):
                     p.append(f'{w}: reference_lines only work on chart and line items')
@@ -466,6 +598,25 @@ class Names:
         return f' (did you mean {", ".join(repr(c) for c in close)}?)' if close else ''
 
 
+def geo_forms(attr):
+    """(latitude form id, longitude form id) of an attribute from availableObjects, or None."""
+    forms = attr.get('forms') or []
+
+    def find(cat, role):
+        return next((f['id'] for f in forms if f.get('baseFormCategory') == cat or f.get('formGeoRole') == role), None)
+    lat, lng = find('Latitude', 5), find('Longitude', 6)
+    return (lat, lng) if lat and lng else None
+
+
+def date_form(attr):
+    """The form a date qualification filter compares: the attribute's date form, else its ID form."""
+    forms = attr.get('forms') or []
+    f = next((f for f in forms if (f.get('dataType') or '').lower() in ('date', 'datetime', 'timestamp')
+              or f.get('baseFormType') in ('date', 'dateTime', 'timeStamp')), None) or \
+        next((f for f in forms if f.get('name') == 'ID'), None) or (forms[0] if forms else None)
+    return f['id'] if f else None
+
+
 def zone_kind(zone):
     if zone in METRIC_ONLY_ZONES:
         return 'metric'
@@ -545,6 +696,17 @@ def check_data(spec, names):
                 need(w, it['break_by'], 'attribute')
             for m in (it.get('metric_colors') or {}):
                 need(f'{w} metric_colors', m, 'metric')
+        elif typ == 'map' and it.get('geo'):
+            need(w, it['geo'], 'attribute')
+            for k in ('color_by', 'size_by'):
+                if it.get(k):
+                    need(f'{w} {k}', it[k], 'metric')
+            for m in it.get('tooltip') or []:
+                need(f'{w} tooltip', m, 'metric')
+            a = names.attributes.get(it['geo'].split(':', 1)[-1])
+            if a and it.get('data_points', 'bubble') == 'bubble' and not geo_forms(a):
+                p.append(f'{w}: {it["geo"]!r} has no Latitude and Longitude forms, so bubbles have nowhere to go '
+                         f'(pick an attribute that has them, or data_points "area" with a boundary)')
         elif typ == 'donut':
             need(w, it['metric'], 'metric')
             need(w, it['slice'], 'attribute')
@@ -554,6 +716,13 @@ def check_data(spec, names):
     for nf in number_formats(spec):
         for m in nf['metrics']:
             need('number_formats', m, 'metric')
+    for i, f in enumerate(spec.get('filters') or []):
+        if not isinstance(f, dict):
+            continue
+        if f.get('attribute'):
+            need(f'filter {i + 1}', f['attribute'], 'attribute')
+        elif f.get('metric'):
+            need(f'filter {i + 1}', f['metric'], 'metric')
     return p
 
 
