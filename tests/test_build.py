@@ -9,7 +9,7 @@ from sdc.spec import Names, SpecError, check_data, check_structure
 
 ROOT = Path(__file__).parent.parent
 SERVER = (Path(__file__).parent / 'fixtures' / 'server.json').read_text()
-LINCOLN = json.loads((ROOT / 'examples' / 'lincoln.json').read_text())
+HUB = json.loads((ROOT / 'examples' / 'enterprise-hub.json').read_text())
 ATTRS = ['Year Month', 'Product Line', 'Product Type', 'State Code']
 METRICS = ['Premium Amount', 'Face Amount', 'Gross Deposits', 'Net Flows', 'Earned Premium', 'Withdrawals And Surrenders']
 AVAILABLE = {'attributes': [{'name': n, 'id': f'A{i:031d}'} for i, n in enumerate(ATTRS)],
@@ -66,17 +66,17 @@ def acts(conn):
     return [a for e in conn.edits for a in e['actions']]
 
 
-class BuildLincoln(unittest.TestCase):
+class BuildHub(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.conn = FakeConn()
-        cls.result = Builder(cls.conn, copy.deepcopy(LINCOLN), log=lambda *_: None).run(verify=False)
+        cls.result = Builder(cls.conn, copy.deepcopy(HUB), log=lambda *_: None).run(verify=False)
         cls.acts = acts(cls.conn)
 
     def test_saved(self):
         self.assertEqual(self.result['id'], 'SAVED')
         save = [a for a in self.conn.apis if a[1].endswith('/saveAs')][0]
-        self.assertEqual(save[2]['name'], LINCOLN['name'])
+        self.assertEqual(save[2]['name'], HUB['name'])
 
     def test_default_vizs_reused(self):
         # The draft's K52 and the new page's default visualization become the first KPI cards in place.
@@ -92,7 +92,7 @@ class BuildLincoln(unittest.TestCase):
                    and isinstance(a['format']['FormattingSize']['LayoutXML'].get('floatChildren'), dict)]
         self.assertEqual(len(layouts), 2)
         counts = [len(a['format']['FormattingSize']['LayoutXML']['floatChildren']['children']) for a in layouts]
-        self.assertEqual(counts, [len(p['items']) for p in LINCOLN['pages']])
+        self.assertEqual(counts, [len(p['items']) for p in HUB['pages']])
 
     def test_links_point_at_page_keys(self):
         links = [a['format']['FormattingNavigation']['Hyperlinks'] for a in self.acts
@@ -112,12 +112,12 @@ class BuildLincoln(unittest.TestCase):
 
 
 class SpecChecks(unittest.TestCase):
-    def test_lincoln_is_clean(self):
-        self.assertEqual(check_structure(LINCOLN), [])
-        self.assertEqual(check_data(LINCOLN, Names(AVAILABLE)), [])
+    def test_hub_is_clean(self):
+        self.assertEqual(check_structure(HUB), [])
+        self.assertEqual(check_data(HUB, Names(AVAILABLE)), [])
 
     def test_problems_found(self):
-        bad = copy.deepcopy(LINCOLN)
+        bad = copy.deepcopy(HUB)
         items = bad['pages'][1]['items']
         next(i for i in items if i['id'] == 'brief')['instruction'] = 'Say "hi"'
         next(i for i in items if i['id'] == 'page_title')['link'] = {'page': 'home'}
@@ -139,7 +139,7 @@ class SpecChecks(unittest.TestCase):
         self.assertEqual(n.resolve('Annual Income', 'attribute'), ('A1', 12))
 
     def test_missing_default_viz_candidate(self):
-        bad = copy.deepcopy(LINCOLN)
+        bad = copy.deepcopy(HUB)
         bad['pages'][0]['items'] = [i for i in bad['pages'][0]['items'] if i['type'] != 'kpi_card']
         self.assertTrue(any('needs at least one kpi_card' in x for x in check_structure(bad)))
 

@@ -1,7 +1,7 @@
 {
-  "name": "Lincoln Enterprise Performance Hub (Python build)",
+  "name": "Enterprise Performance Hub (Python build)",
   "folder": "My Reports",
-  "dataset": {"id": "CA4AF5F0ADF149B2A3B542B1E544D796", "name": "Lincoln Enterprise Performance Hub"},
+  "dataset": {"id": "CA4AF5F0ADF149B2A3B542B1E544D796", "name": "Enterprise Performance Hub"},
   "auto_summary": true,
   "number_formats": [
     {"metrics": ["Premium Amount", "Face Amount", "Gross Deposits", "Net Flows", "Earned Premium", "Withdrawals And Surrenders"],
@@ -13,7 +13,7 @@
       "items": [
         {"id": "hero_panel", "type": "shape", "shape": "Rectangle", "fill": "#970A2F", "box": [0, 0, 56.2, 44]},
         {"id": "hero_image", "type": "image", "url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1600&q=80", "size_mode": "fill", "box": [56.2, 0, 43.8, 44]},
-        {"id": "brand", "type": "rich_text", "runs": [{"text": "Lincoln Financial", "bold": true, "size": 22, "color": "#FFFFFF", "font": "timesnewroman"}], "box": [3.7, 5, 30, 5]},
+        {"id": "brand", "type": "rich_text", "runs": [{"text": "Example Insurance Co.", "bold": true, "size": 22, "color": "#FFFFFF", "font": "timesnewroman"}], "box": [3.7, 5, 30, 5]},
         {"id": "eyebrow", "type": "rich_text", "runs": [{"text": "ENTERPRISE PERFORMANCE HUB", "size": 8, "color": "#FFFFFF"}], "box": [3.7, 11.6, 30, 2.6]},
         {"id": "headline", "type": "rich_text", "runs": [{"text": "Clarity for every decision, from policy to plan.", "bold": true, "size": 30, "color": "#FFFFFF", "font": "timesnewroman"}], "box": [3.7, 15.4, 42, 12.5]},
         {"id": "subhead", "type": "rich_text", "runs": [{"text": "One governed view of Individual Markets, Workplace Solutions and Customer Experience, served live from Strategy Mosaic.", "size": 11, "color": "#FFFFFF"}], "box": [3.7, 29.4, 44, 5]},

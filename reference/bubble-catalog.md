@@ -6,9 +6,9 @@ a scatter plot. Strategy builds both from the same GraphMatrix chart: **Shape `C
 `VIS.scatter` in the client. The correlation and ranking showcases also use it (with Size By); see
 [correlation-catalog.md](correlation-catalog.md).
 
-Studied 2026-11-15 on **Sallie Mae Dashboard** (`BE8A2C1D69491C68F6A065A4B382045F`, Shared Studio). The source was read only:
+Studied 2026-11-15 on **Student Loan Demo Dashboard** (`BE8A2C1D69491C68F6A065A4B382045F`, Shared Studio). The source was read only:
 I switched pages on a separate instance and saved nothing. The study object is "Credit Score vs Status" (`W182`, Chapter 2 ›
-Loan Lifecycle Overview, page `K53`) on *Sallie Mae Student Loan Portfolio Analytics* (`16610384F7B6415A8D6F6EC56E866C35`).
+Loan Lifecycle Overview, page `K53`) on *Student Loan Portfolio Analytics* (`16610384F7B6415A8D6F6EC56E866C35`).
 
 `insertBubble` rebuilt it as **zz Bubble study** (`9276D4792D495F9B77177CB4FB862E64`, My Reports), with Auto Summary on. That
 dashboard holds:

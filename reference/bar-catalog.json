@@ -3,7 +3,7 @@
   "dashboard": "Viz details",
   "id": "646628F3FF49BCCC2BE831BEE4BBB0F3",
   "project": "Shared Studio (1FC5A43B374C963CC773C285DF86E2F6)",
-  "dataset": "IMT Advisor Sales and Opportunity Performance Model (C4AF3C5600794076AFA4BBE8EC09F4AC)",
+  "dataset": "Advisor Sales and Opportunity Performance Model (C4AF3C5600794076AFA4BBE8EC09F4AC)",
   "studied": "2026-11-22",
   "how": "Read-only: REST definition, getServerJSONResults on an instance that was never saved, and the rendered pages in Library."
  },

@@ -4,8 +4,8 @@ A **Heat Map** shows one rectangle per attribute element. The rectangle's **size
 from another, so big-and-orange or small-and-blue cells stand out at a glance. With two or more Grouping attributes, the
 rectangles are nested: each outer element gets a header, and its inner elements are tiled under it.
 
-Studied 2026-11-15 on **Wawa 08.31 Demo** (`F7539615AA4DD9CFF3C04BB19DA85035`, Shared Studio). The source was read only,
-from a separate instance. Its heat map is "Merch Category Breakdown" (`W62`, Overview page) on the *Wawa Sales Performance
+Studied 2026-11-15 on **Convenience Store Demo** (`F7539615AA4DD9CFF3C04BB19DA85035`, Shared Studio). The source was read only,
+from a separate instance. Its heat map is "Merch Category Breakdown" (`W62`, Overview page) on the *Convenience Store Sales Performance
 Model* (`A5200AE1A0CC49D4B0EBCC4442DD58F7`).
 - Grouping: Merchandise Category 3, then Merchandise Category 4.
 - Color By: Retail Quantity.

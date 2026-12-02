@@ -27,7 +27,7 @@ the Modern Grid look, and read back 5 rows each (the second with Product Categor
 
 ## Ranked grid: rank, renames, thresholds, top N
 
-Studied 2026-11-23 on a grid the user built on **IMT Advisor Sales and Opportunity Performance**
+Studied 2026-11-23 on a grid the user built on **Advisor Sales and Opportunity Performance**
 (`AAD34112BA477BFF5142508585493EB7`, Shared Studio), to match a generated "Top 15 advisors by year to date sales" table.
 It is a Grid (Modern) (stitched container `FFC49199…`, `sdm 2`).
 
@@ -86,13 +86,13 @@ Define the rank and change metrics in the spec's top-level `derived_metrics`.
 **Threshold order: list the special case last.** Each `threshold` action is stored *ahead of* the thresholds the
 metric already has, and the first stored threshold that matches wins. So the **last** threshold in the spec is checked
 first. Put a replace-text rule ("new", "–") after the red/green bands, or the bands match first and the cell shows
--100.0%. Found 2026-11-23 on **IMT Advisor Sales and Opportunity Performance (v3)** (`FB6013E644477FE5553B939D98220266`,
-Shared Studio, [examples/imt-advisor-sales-v3.json](../examples/imt-advisor-sales-v3.json)):
+-100.0%. Found 2026-11-23 on **Advisor Sales and Opportunity Performance (v3)** (`FB6013E644477FE5553B939D98220266`,
+Shared Studio, [examples/advisor-sales-v3.json](../examples/advisor-sales-v3.json)):
 - With "new" listed before the bands, the instance stored the bands first (`tid` 1, 2) and "new" third, and Library
   showed -100.0%.
 - With "new" listed last, it was stored first, and Library showed "new" for Raj Kapoor and "–" for Prospect.
 
-The earlier example, [examples/imt-advisor-kpis.json](../examples/imt-advisor-kpis.json) ("SDC IMT grid test"), was
+The earlier example, [examples/advisor-kpis.json](../examples/advisor-kpis.json) ("SDC advisor grid test"), was
 recorded as showing "new" with the special case first. The v3 build didn't reproduce that.
 
 ## Row and column sets

@@ -109,7 +109,7 @@ class IconicKpi(unittest.TestCase):
 
 
     def test_imt_example_is_valid(self):
-        self.assertEqual(check_structure(json.loads((ROOT / 'examples/imt-advisor-kpis.json').read_text())), [])
+        self.assertEqual(check_structure(json.loads((ROOT / 'examples/advisor-kpis.json').read_text())), [])
 
     def test_note_runs_and_alignment(self):
         kpi = {'id': 'k', 'type': 'iconic_kpi', 'metrics': ['A'], 'card_alignment': 'left', 'box': [0, 0, 50, 20],

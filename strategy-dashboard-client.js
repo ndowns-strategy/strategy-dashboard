@@ -106,10 +106,10 @@
 //     Iconic KPI (ImageEnhancedKPI), which has no title bar. Title alignment is not a chart prop: it is format type 2 (title
 //     line) / 3 (second line) FormattingAlignment.Horizontal, 0 left, 1 right, 2 center (not 1/2/3).
 //   - setLink only works on plain Text boxes (addText). On a Rich Text box (addRichText) the link saves but clicking it
-//     in Library just selects the box (verified 2026-11-16 on "Lincoln Enterprise Performance Hub (freeform, built from code)").
+//     in Library just selects the box (verified 2026-11-16 on "Enterprise Performance Hub (freeform, built from code)").
 //   - The AutoNarratives instruction (addNarratives) must not contain double quotes: they break the &quot;-escaped
 //     JSON and the edit fails with a 500 (code -2147209160).
-//   - A dataset can have an attribute and a metric with the same name (Sallie Mae: "Annual Income" is both). Look metrics up
+//   - A dataset can have an attribute and a metric with the same name (a student-loan dataset: "Annual Income" is both). Look metrics up
 //     in availableObjects.metrics and attributes in .attributes, never a combined list: a metric-only zone (Size By) given
 //     the attribute fails with a 500 ("The dropzone don't accept template units like attribute"), and other zones take it
 //     silently.
@@ -276,7 +276,7 @@ function iconicKpiLook({ icon, tooltip, trend, previousValueLabel, referenceLine
   }
   return p;
 }
-// The editor's default heat map colors, lowest 20% to top 20% of the Color By metric (read from Wawa 08.31 Demo).
+// The editor's default heat map colors, lowest 20% to top 20% of the Color By metric (read from Convenience Store Demo).
 const HEATMAP_BANDS = ['#fc6f02', '#fbc85b', '#d9e5f2', '#54bfd9', '#3f95d6'];
 const KPI_CARD_CLASS ='com.microstrategy.web.vf.viewer.KPICardApplicationViewer';
 const CUSTOM_VIS_CLASS = 'com.microstrategy.web.vf.viewer.CustomVisApplicationViewer';
@@ -820,7 +820,7 @@ function client(token, projectId) {
       // [{ metricId, metricName, op, value, font, fill, replaceText }]. replaceText shows that text instead of the value
       // (rtp 3), e.g. "new" in a Change column when Prior YTD = 0. Each call stores its thresholds AHEAD of the metric's
       // existing ones and the first stored match wins, so call this for special cases AFTER metricThresholds bands
-      // (verified 2026-11-23 on IMT Advisor Sales and Opportunity Performance (v3), see reference/grid-catalog.md).
+      // (verified 2026-11-23 on Advisor Sales and Opportunity Performance (v3), see reference/grid-catalog.md).
       conditionThresholds(vizKey, targetMetricId, rules) {
         const thresholds = rules.map(({ metricId, metricName, op, value, font, fill, replaceText }) => ({
           expr: metricQualExpr(metricId, metricName, op, value),
@@ -1216,7 +1216,7 @@ function client(token, projectId) {
       // Mapbox map (widgetType 8 = MAPBOX in the editor's widget enum; class MapboxApplicationViewer). Zones: MAP_ZONE.
       // Its settings are plain fmt props (setWidgetProps with MAPBOX_CLASS): ga = geo attribute id, cmt = Color By metric id,
       // tooltip = concatenated ids, lid 'adm1' = state boundaries, bmt '4' = Mapbox, dv = style URL, mz/mp = zoom/center.
-      // Heat Map (verified 2026-11-15 against "Merch Category Breakdown" on Wawa 08.31 Demo). layout must include newKey.
+      // Heat Map (verified 2026-11-15 against "Merch Category Breakdown" on Convenience Store Demo). layout must include newKey.
       // grouping: attribute ids, outer first (1 or more); colorBy / sizeBy: metric ids. bands: percentile colors for Color By,
       // lowest 20% first (the editor's defaults; [] to skip). props: HEATMAP_PROPERTIES widget props, merged over the
       // editor's defaults: mv 'true' show metric values, lb 'On'|'Off'|'Proportional' labels, he header type, th theme,
@@ -1244,7 +1244,7 @@ function client(token, projectId) {
         if (colorBy && bands.length) await s.metricThresholds(newKey, colorBy, bands.map((color, i) => ({ color,
           ...(i ? { flr: (100 * i) / bands.length } : {}), ...(i < bands.length - 1 ? { ceil: (100 * (i + 1)) / bands.length } : {}) })), 'percent');
       },
-      // Sankey Diagram (verified 2026-11-15 against "Loan Lifecycle" on Sallie Mae Dashboard). layout must include newKey.
+      // Sankey Diagram (verified 2026-11-15 against "Loan Lifecycle" on Student Loan Demo Dashboard). layout must include newKey.
       // levels: attribute ids, first stage first (2 or more); metric: the flow-width metric id; tooltip: extra metric ids.
       // props: the plugin's cvp properties, merged over the source's look (total under each node label, nodes centered and
       // draggable, colored by node, fixed node width 54). Booleans and numbers are sent as strings, as the plugin stores
@@ -1263,7 +1263,7 @@ function client(token, projectId) {
         await s.setWidgetProps(newKey, CUSTOM_VIS_CLASS, all, 'cvp');
       },
       // Bubble / scatter chart (GraphMatrix Circle, visType 21; reference/bubble-catalog.md; verified 2026-11-15 against
-      // "Credit Score vs Status" on Sallie Mae Dashboard). x / y: metric ids (both axes are metrics). breakBy: attribute ids,
+      // "Credit Score vs Status" on Student Loan Demo Dashboard). x / y: metric ids (both axes are metrics). breakBy: attribute ids,
       // one bubble per element combination. colorBy: attribute id (defaults to the first breakBy). size: Size By metric id;
       // leave it out for equal-size bubbles, as the source does. tooltip: extra metric ids shown on hover.
       // props: GraphMatrix props merged over the source's look (legend shown, data labels hidden).

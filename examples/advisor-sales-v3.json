@@ -1,9 +1,9 @@
 {
- "name": "IMT Advisor Sales and Opportunity Performance (v3)",
+ "name": "Advisor Sales and Opportunity Performance (v3)",
  "project_id": "1FC5A43B374C963CC773C285DF86E2F6",
  "dataset": {
   "id": "C4AF3C5600794076AFA4BBE8EC09F4AC",
-  "name": "IMT Advisor Sales and Opportunity Performance Model"
+  "name": "Advisor Sales and Opportunity Performance Model"
  },
  "overwrite": true,
  "auto_summary": true,
@@ -144,7 +144,7 @@
      "type": "rich_text",
      "runs": [
       {
-       "text": "IMT Advisor Sales and Opportunity Performance",
+       "text": "Advisor Sales and Opportunity Performance",
        "bold": true,
        "size": 20,
        "color": "#14213D",
@@ -181,7 +181,7 @@
      "align": "right",
      "runs": [
       {
-       "text": "Source: Shared Studio / IMT Advisor Sales and Opportunity Performance Model",
+       "text": "Source: Shared Studio / Advisor Sales and Opportunity Performance Model",
        "size": 9,
        "color": "#5B6780"
       }
@@ -301,7 +301,7 @@
        "text": "\n"
       },
       {
-       "text": "Total sales are up {[YTD Sales Change]}. Platinum is up 30% and Gold 21%, while Silver is down 9% and Bronze 46%.",
+       "text": "Total sales are up {[YTD Sales Change]}. The top producer levels are growing while the lower levels are down.",
        "size": 9,
        "color": "#5B6780"
       }
@@ -352,7 +352,7 @@
        "text": "\n"
       },
       {
-       "text": "38 Platinum and Gold advisors write $84.6M, or 67% of year to date sales.",
+       "text": "Platinum and Gold advisors write most of year to date sales.",
        "size": 9,
        "color": "#5B6780"
       }
@@ -403,7 +403,7 @@
        "text": "\n"
       },
       {
-       "text": "The {[Lapsed or Prospect Advisors]} prospect and lapsed advisors have $0 year to date sales but carry $235.9M of opportunity, 45% of the total.",
+       "text": "The {[Lapsed or Prospect Advisors]} prospect and lapsed advisors have no year to date sales but carry a large share of the opportunity.",
        "size": 9,
        "color": "#5B6780"
       }
@@ -505,7 +505,7 @@
        "text": "\n"
       },
       {
-       "text": "Sofia Ortiz is down 33% and Omar Park down 16% against last year, and both are among the top three producers.",
+       "text": "Two of the top three producers are down against last year.",
        "size": 9,
        "color": "#5B6780"
       }

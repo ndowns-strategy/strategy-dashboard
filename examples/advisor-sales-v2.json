@@ -1,9 +1,9 @@
 {
- "name": "IMT Advisor Sales and Opportunity Performance (v2)",
+ "name": "Advisor Sales and Opportunity Performance (v2)",
  "project_id": "1FC5A43B374C963CC773C285DF86E2F6",
  "dataset": {
   "id": "C4AF3C5600794076AFA4BBE8EC09F4AC",
-  "name": "IMT Advisor Sales and Opportunity Performance Model"
+  "name": "Advisor Sales and Opportunity Performance Model"
  },
  "overwrite": true,
  "background": "#F3F5F8",
@@ -116,7 +116,7 @@
     {
      "id": "title",
      "type": "text",
-     "text": "IMT Advisor Sales and Opportunity Performance",
+     "text": "Advisor Sales and Opportunity Performance",
      "font": {
       "name": "Open Sans",
       "size": 20,
@@ -152,7 +152,7 @@
      "type": "rich_text",
      "runs": [
       {
-       "text": "Source: Shared Studio / IMT Advisor Sales and Opportunity Performance Model · queried Nov 23, 2026",
+       "text": "Source: Shared Studio / Advisor Sales and Opportunity Performance Model · queried Nov 23, 2026",
        "size": 9,
        "color": "#5B6270"
       }

@@ -25,7 +25,7 @@ Proven on **studio.strategy.com, Library 11.6.1000** (November 2026). Other Libr
 |---|---|
 | [`strategy-dashboard-client.js`](strategy-dashboard-client.js) | The client: `client(token, projectId)`, its session helpers, constants (`VIS`, `ZONE`, `KPI_ZONE` …) and a worked example, `buildExample()`. The header comment lists every helper and the known gotchas. |
 | [`sdc/`](sdc/) | The Python package: sign-in ([`transport.py`](sdc/transport.py)), the editor actions ported from the JS client ([`session.py`](sdc/session.py)), the spec checks ([`spec.py`](sdc/spec.py)), the builder ([`build.py`](sdc/build.py)) and the command line ([`__main__.py`](sdc/__main__.py)). |
-| [`examples/`](examples/) | Specs: [`lincoln.json`](examples/lincoln.json) (the two-page Lincoln hub; checked offline only, never built live: its dataset isn't visible to the current account) and [`retail-test.json`](examples/retail-test.json) (the live test build). |
+| [`examples/`](examples/) | Dashboard specs, one per file, for `sdc check` / `sdc build`. Every one must pass the offline spec checks ([`tests/test_examples.py`](tests/test_examples.py)). See [Examples](#examples) below. |
 | [`tests/`](tests/) | Offline tests: parity with the JS client, the builder against a fake server, and the sign-in question. |
 | [`spike/auth_spike.py`](spike/auth_spike.py) | The first proof that a Python REST session can drive the editor. |
 | [`reference/`](reference/) | One catalog per visualization or feature, plus JSON files of exact settings read from demo dashboards. See [reference/README.md](reference/README.md). |
@@ -37,8 +37,8 @@ Proven on **studio.strategy.com, Library 11.6.1000** (November 2026). Other Libr
 ```bash
 python3 -m sdc login                          # asks how you sign in (SSO, standard, LDAP), then signs in
 python3 -m sdc profile "<dataset name or id>" -o work/ds.json   # the dataset's attributes and metrics
-python3 -m sdc check examples/lincoln.json    # validate a spec; builds nothing
-python3 -m sdc build examples/lincoln.json    # build, save, re-open and check every item
+python3 -m sdc check examples/enterprise-hub.json    # validate a spec; builds nothing
+python3 -m sdc build examples/enterprise-hub.json    # build, save, re-open and check every item
 ```
 
 `build` creates a draft on the dataset, adds the pages, builds every item in the order listed (back to front), applies
@@ -140,6 +140,35 @@ inserted as a new Grid (Modern).)
 `check` catches before anything is built: unknown names (with "did you mean"), ambiguous names, unknown types and zones,
 boxes off the page, quotes in narrative instructions, links on rich text, links to missing pages, and narrative sources
 that are missing, not visualizations, or on another page.
+
+### Examples
+
+[`examples/`](examples/) holds dashboard specs. They do four jobs:
+
+- **Proof that a feature works.** When a visualization type is added to the builder, its example is what gets built
+  live, and the matching catalog in [`reference/`](reference/) links to it.
+- **Rebuilds of real dashboards** from a source image, kept so they can be rebuilt.
+- **Templates.** When writing a new spec, start from the example closest to the source.
+- **Test inputs.** [`tests/test_examples.py`](tests/test_examples.py) runs the offline spec checks on every file here, so a
+  builder change that makes an example invalid fails the tests. Some catalog tests also load specific examples.
+
+| Spec | Dataset | What it shows |
+|---|---|---|
+| [`executive-overview-profitability.json`](examples/executive-overview-profitability.json) | Superstore Sales Performance Analytics Model | A rebuild of a Tableau "Executive Overview - Profitability" screenshot: KPI strip, bubble map with value color bands, stacked-area small multiples, filter panel. Built live 2026-12-01 ([map-catalog.md](reference/map-catalog.md)) |
+| [`advisor-sales-v3.json`](examples/advisor-sales-v3.json) | Advisor Sales and Opportunity Performance Model | A three-page rebuild from a screenshot: KPI strips, horizontal clustered bars, ranked grids ([grid-catalog.md](reference/grid-catalog.md)) |
+| [`advisor-kpis.json`](examples/advisor-kpis.json) | Advisor Sales and Opportunity Performance Model | KPI cards with Rich Text notes, derived metrics, ranked Top 15 grid ([iconic-kpi-catalog.md](reference/iconic-kpi-catalog.md)) |
+| [`advisor-sales-v2.json`](examples/advisor-sales-v2.json) | Advisor Sales and Opportunity Performance Model | **Cautionary.** Built from a markdown file alone, so every chart type was guessed. Why [CLAUDE.md](CLAUDE.md) requires a screenshot |
+| [`retail-test.json`](examples/retail-test.json) | Retail Orders Sales Performance Model (global) | The first live Python build: two pages, 17 items (KPI cards, line, ring, donut, bars, a narrative) |
+| [`bar-catalog-test.json`](examples/bar-catalog-test.json) | Retail Orders Sales Performance Model (global) | Title bars (lines, alignment, fonts), reference lines ([bar-catalog.md](reference/bar-catalog.md)) |
+| [`pie-catalog-test.json`](examples/pie-catalog-test.json) | Retail Orders Sales Performance Model (global) | Pie and ring legends, data labels, leader lines, marker size ([pie-catalog.md](reference/pie-catalog.md)) |
+| [`grid-test.json`](examples/grid-test.json) | Retail Orders Sales Performance Model (global) | Two Grids (Modern), one with an attribute across the columns, beside a bar chart ([grid-catalog.md](reference/grid-catalog.md)) |
+| [`iconic-kpi-test.json`](examples/iconic-kpi-test.json) | Retail Orders Sales Performance Model (global) | Iconic KPI looks: icon, trend shape, reference line, change ([iconic-kpi-catalog.md](reference/iconic-kpi-catalog.md)) |
+| [`kpi-strip-test.json`](examples/kpi-strip-test.json) | Retail Orders Sales Performance Model (global) | KPI strip: one Iconic KPI, several metrics, a color per card |
+| [`kpi-notes-test.json`](examples/kpi-notes-test.json) | Retail Orders Sales Performance Model (global) | Bare KPIs with Rich Text `{[Metric]}` notes layered on the cards |
+| [`enterprise-hub.json`](examples/enterprise-hub.json) | Enterprise Performance Hub | A two-page insurance hub with links between pages and narratives. The field reference for [`sdc/spec.py`](sdc/spec.py). Checked offline only: its dataset isn't visible to the current account |
+
+To add one, put the spec here and run `python3 -m unittest discover tests`. If it proves a feature, link to it from that
+feature's catalog.
 
 ### How the port stays faithful
 

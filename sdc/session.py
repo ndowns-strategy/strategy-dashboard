@@ -4,7 +4,7 @@ Each method is a port of the same-named helper in strategy-dashboard-client.js (
 sends the same actions in the same edit calls; tests/test_parity.py checks that against the JS client. The comments in
 the JS file and reference/*.md explain each helper; only Python-specific notes are repeated here.
 
-Pass 1 (2026-11-22) ports the core, pages and the helpers the Lincoln dashboard used. The rest of the JS helpers
+Pass 1 (2026-11-22) ports the core, pages and the helpers the enterprise hub (examples/enterprise-hub.json) used. The rest of the JS helpers
 (Modern Grids with row/column sets, on-canvas and object selectors, heat map, Sankey, bubble, stacked bar, time attributes) are still
 JS-only. The map and the chapter filter panel were ported 2026-12-01.
 """
@@ -871,7 +871,7 @@ class Session:
                          [node_key])
 
     def format_text(self, field_key, node_key, fmt):
-        """Extra formats on a plain text box (not in the JS client as a helper; the same action the Lincoln fix sent
+        """Extra formats on a plain text box (not in the JS client as a helper; the same action the enterprise hub fix sent
         2026-11-16): e.g. {'FormattingPatterns': {'FillStyle': 1}} for no fill, {'FormattingAlignment': {'Horizontal': 3}}
         to right-align (1 left, 2 center, 3 right)."""
         return self.edit([{'act': 'format', 'unitKey': field_key, 'unitType': 106, 'formatType': 1, 'fieldKey': field_key,

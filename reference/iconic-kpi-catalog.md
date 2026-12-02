@@ -166,8 +166,8 @@ $1,849.00), computed for the whole dataset under the current filters. The field 
   Axis: it always adds its `left-alignment` class and leaves the rest to CSS. So notes default to centered on those
   KPIs (and follow `card_alignment` when there is a trend). A note's own `align` wins.
 - Numbers the dataset lacks, such as a change percent, an average or a count filtered to one element, come from
-  top-level `derived_metrics`. Example: [examples/imt-advisor-kpis.json](../examples/imt-advisor-kpis.json) rebuilds a
-  generated six-KPI header on the IMT Advisor model, with every value and note matching the source image.
+  top-level `derived_metrics`. Example: [examples/advisor-kpis.json](../examples/advisor-kpis.json) rebuilds a
+  generated six-KPI header on the advisor sales model, with every value and note matching the source image.
 
 Verified as **SDC KPI notes test** (`F521BCC0054B29ADED50589275FE9480`, Showcase) from
 [examples/kpi-notes-test.json](../examples/kpi-notes-test.json):

@@ -2,7 +2,7 @@
 
 A spec describes the whole dashboard: one dataset, pages, and on each page a list of items drawn back to front. Claude
 writes it from an image; `python3 -m sdc check spec.json` validates it and `python3 -m sdc build spec.json` builds it.
-See examples/lincoln.json and the README for every field.
+See examples/enterprise-hub.json and the README for every field.
 
 check_structure() needs no server. check_data() resolves every attribute and metric name against the dataset's own
 lists, attributes and metrics looked up separately (a dataset can have both with the same name).

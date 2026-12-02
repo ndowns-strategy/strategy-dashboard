@@ -3,9 +3,9 @@
 A **Sankey Diagram** shows flows between stages. Each stage, or **level**, is one attribute, drawn as a column of nodes,
 one node per element. Bands of varying width connect the nodes, and a band's width is the metric's value for that path.
 
-Studied 2026-11-15 on **Sallie Mae Dashboard** (`BE8A2C1D69491C68F6A065A4B382045F`, Shared Studio). The source was read only,
+Studied 2026-11-15 on **Student Loan Demo Dashboard** (`BE8A2C1D69491C68F6A065A4B382045F`, Shared Studio). The source was read only,
 from a separate instance; I switched pages on that instance and saved nothing. The study object is "Loan Lifecycle" (`W96`,
-Chapter 2 › Loan Lifecycle Overview, page `K53`) on the *Sallie Mae Student Loan Portfolio Analytics* dataset
+Chapter 2 › Loan Lifecycle Overview, page `K53`) on the *Student Loan Portfolio Analytics* dataset
 (`16610384F7B6415A8D6F6EC56E866C35`):
 - Levels: Application Status, then Loan Status, then Curr Payment Status (renamed "Last Payment Status" in the
   visualization).

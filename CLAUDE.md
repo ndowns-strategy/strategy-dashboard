@@ -15,8 +15,8 @@ Do not profile the dataset, write a spec or build anything.** Tell the user:
 Then wait for the screenshot. Do not guess the visuals from headings and legend text.
 
 **Why:** the helpers map what is *seen* to a visualization type (each catalog's "how to spot it in an image" table). On
-2026-11-23 a dashboard built from a markdown export alone ("IMT Advisor Sales and Opportunity Performance (v2)",
-[examples/imt-advisor-sales-v2.json](examples/imt-advisor-sales-v2.json)) got every chart type by guesswork. "Sales by
+2026-11-23 a dashboard built from a markdown export alone ("Advisor Sales and Opportunity Performance (v2)",
+[examples/advisor-sales-v2.json](examples/advisor-sales-v2.json)) got every chart type by guesswork. "Sales by
 producer level" came out as vertical bars in alphabetical order; the source was horizontal bars sorted by year to date
 sales, with a change column.
 

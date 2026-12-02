@@ -12,7 +12,7 @@ Stacked bars have their own catalog ([stacked-bar-catalog.md](stacked-bar-catalo
 [deviation-catalog.md](deviation-catalog.md) and [ranking-catalog.md](ranking-catalog.md).
 
 Studied 2026-11-22 on **Viz details** (`646628F3FF49BCCC2BE831BEE4BBB0F3`, Shared Studio), a reference dashboard with
-18 bar charts on "IMT Advisor Sales and Opportunity Performance Model":
+18 bar charts on "Advisor Sales and Opportunity Performance Model":
 - Page 1: 14 vertical bars of Advisor Count by Producer Category, one setting changed per chart.
 - Page 2: vertical, horizontal and the two clustered forms.
 
@@ -62,7 +62,7 @@ source itself has a separate table.
 
 **Example (2026-11-23).** The source was "Sales by producer level": horizontal clustered bars (Year to date vs Prior
 year to date) for Platinum, Gold, Silver and Bronze. It had `$43.6M` under each label and a red or green change column on
-the right. The first build of **IMT Advisor Sales and Opportunity Performance (v3)** added a separate "Change" grid
+the right. The first build of **Advisor Sales and Opportunity Performance (v3)** added a separate "Change" grid
 (Level, YTD, Change) beside the chart. That was wrong. The right build is the `clusteredHbar` alone, sorted by Year to
 date descending, with value data labels, and the summary noting that the per-row YTD values and change column were
 dropped.
@@ -233,7 +233,7 @@ does it: 8 charts in 9 seconds, all checks OK, viewed in Library.
 ## Gotchas
 
 - Title alignment is not a chart prop. Diffing chart props alone made the left, center and right charts look identical.
-- Title justification uses 0 left, 1 right, 2 center. Text boxes use different numbers (the Lincoln "Back to Home" text box
+- Title justification uses 0 left, 1 right, 2 center. Text boxes use different numbers (the enterprise hub's "Back to Home" text box
   is right-aligned with `Horizontal: 3`), so don't copy values between the two.
 - The Iconic KPI has no title bar. Don't send `titleFormat` to one.
 - A chart titled "...Enabled" can still be off: read `enabl`, not the title.
@@ -243,7 +243,7 @@ does it: 8 charts in 9 seconds, all checks OK, viewed in Library.
 - **Charts scale `,,"M"` formats again.** With `$#,##0.0,,"M"` on a metric, a grid or KPI shows $293.1M, but the chart's
   data labels and axis show **$0.3M**. For a chart, use a derived metric divided by 1,000,000 with the format
   `$#,##0.0"M"`, e.g. `([Rolling 12 Month Total Annuity Opportunity Amount]) / 1000000`. Found 2026-11-23 on
-  IMT Advisor Sales and Opportunity Performance (v2) ([examples/imt-advisor-sales-v2.json](../examples/imt-advisor-sales-v2.json)).
+  Advisor Sales and Opportunity Performance (v2) ([examples/advisor-sales-v2.json](../examples/advisor-sales-v2.json)).
 - **Short legend names come from derived metric names.** A chart can't rename a metric in the spec, so a derived metric
   named "Year to date" (`[Year To Date Total Sales Amount]`) gives the legend that name. The same derived metric can also
   filter: `Sum(If([Producer Category]@ID = "Active Producer", [Year To Date Total Sales Amount], 0))` gives active

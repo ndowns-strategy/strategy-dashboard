@@ -13,7 +13,7 @@ A ring with a **total in the center** is not this chart: that is the Donut Chart
 [donut-catalog.md](donut-catalog.md).
 
 Studied 2026-11-22 on **Viz details** (`646628F3FF49BCCC2BE831BEE4BBB0F3`, Shared Studio), page **Pie/Ring Charts**
-(`W178`), four charts of Advisor Count by Producer Category on "IMT Advisor Sales and Opportunity Performance Model".
+(`W178`), four charts of Advisor Count by Producer Category on "Advisor Sales and Opportunity Performance Model".
 Read-only: the REST definition and `getServerJSONResults` on an instance that was never saved, plus the page in Library.
 The enums come from Library's own chart code (`mstrmojo.gm.EnumLegendSlot`, `EnumLeaderLineMode`, the `DataLabel` table).
 Exact values for every source chart are in [pie-catalog.json](pie-catalog.json).

@@ -1,4 +1,4 @@
-"""Build a dashboard from a spec (see sdc/spec.py and examples/lincoln.json).
+"""Build a dashboard from a spec (see sdc/spec.py and examples/enterprise-hub.json).
 
 Order: resolve the dataset and its names -> check the spec -> new draft -> pages -> items on each page (back to front)
 -> narratives -> free-form layout -> number formats -> Save As (with Auto Summary) -> re-open and check every item.

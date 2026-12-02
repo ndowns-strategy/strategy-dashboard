@@ -18,7 +18,7 @@ def grid(**fields):
 
 class GridExtras(unittest.TestCase):
     def test_imt_example_is_valid(self):
-        self.assertEqual(check_structure(json.loads((ROOT / 'examples/imt-advisor-kpis.json').read_text())), [])
+        self.assertEqual(check_structure(json.loads((ROOT / 'examples/advisor-kpis.json').read_text())), [])
 
     def test_ranked_grid(self):
         self.assertEqual(grid(
