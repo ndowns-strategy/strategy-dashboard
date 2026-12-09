@@ -129,6 +129,47 @@ A microchart set stores its chart in `vp.chartCfg`, an HTML-escaped JSON array:
 - **Sparkline:** `lineColor` #54457A, `spotRadius` 3, spot and highlight colors #3B92ED, `dataPoints.keyPoints` (first, last, min, max are all off), `defaultPixelsPerValue` 6.
 - `axisScaleScope` / `axisScaleFunc` 0: each row is scaled on its own.
 
+### Sparkline data points and trend-bar looks ("Microchart Example", 2026-12-08)
+
+Read (no edits) from **Microchart Example** (`3B1B5709E043125E2C0BF6A59FD37E19`, Shared Studio
+`1FC5A43B374C963CC773C285DF86E2F6`, dataset *Superstore Sales Performance Analytics Model*). One page, seven Modern
+Grids, each with rows **Ship Year** and one microchart set on **Order Quantity** by **Ship Month of Year**:
+
+| Grid | Sets, left to right | What differs in the microchart |
+|---|---|---|
+| Trend Bars | Metrics (Order Quantity), trend bar | Defaults: `barColor` / `negBarColor` #3F95D6 |
+| Trend Bars with Banding by Row | **trend bar first**, then Metrics (Order Quantity, Sales Amount) | `barColor` #E69912 (orange), `negBarColor` #DB6657; row banding (below) |
+| Sparkline with all Data Points | Metrics, sparkline | `dataPoints: { type: 1, keyPoints: all false }`: a dot on every point |
+| Sparkline with Key Data Points - First / Last / Maximum / Minimum Value | Metrics (Profit Amount, Order Quantity), sparkline | `dataPoints: { type: 2, keyPoints: { first, last, max, min } }` with only the named one `true`: a single dot on that point |
+
+**`dataPoints.type`:** `1` marks every point, so `keyPoints` is ignored. `2` marks only the key points whose flags are
+true. A sparkline built from code marks every point unless you say otherwise. Set the microchart's `points` option to
+change that: `'all'`, or a list of `first` / `last` / `min` / `max`, e.g. `points: ['last']`. The value for a line with
+no dots wasn't in this dashboard and is unknown.
+
+Verified 2026-12-08 by a build from code: **zz Microchart points test** (`03551B659D411E9F20E67F89D7C87088`, Shared Studio
+› My Reports). Its four grids are orange trend bars listed first, then sparklines with `points` `['last']`, `'all'` and
+`['min', 'max']`. Read back, every set's `chartCfg` and `chdidx` matched Microchart Example, and each grid drew as
+intended in Library. The dataset has no Ship Month of Year, so the test created it with `createTimeAttributes` (Ship
+Date, Month of Year), as Microchart Example did.
+
+Every other sparkline setting matched `MICROCHART_DEFAULTS` (`lineColor` #3F95D6, `spotRadius` 3, spot colors
+#3B92ED, `highlightLineColor` #35383A, `bc` TRANSPARENT, `bo` 10, `defaultPixelsPerValue` 6). `contentHeight` was
+**20** on all seven, trend bars included, so the helper now uses 20 for both types (the 2026-11 demo had 24 on trend bars).
+
+**Set order.** A set's place in the container is its `chdidx` (1-based). In the banded grid the microchart set has
+`chdidx` 1, so the chart column comes before the metric columns. The helper adds a microchart wherever it falls in
+`sets`, so list it first to get this layout.
+
+**Banding by row.** Each set in the banded grid carries `prop.sb: 2`. The other grids have no `sb`. Their
+`banding_setting` XML is identical (`<EN>0</EN>…<C2>16382457</C2>…`, where C2 is BGR for #F9F9F9), so `sb` is what
+turns the light gray band on. Not built from code yet: the editor action that sets `sb` hasn't been recorded. Capture it
+(Format › Banding › Rows) before adding it to `buildColumnSetGrid`.
+
+**Names.** `n`, the set title and `wdgstrs.mcname` all hold the chart's name, e.g. "Order Quantity Trend by Ship Month
+of Year". With `autoName: true` the editor wrote "Order Quantity Comparison by Ship Date (Month of Year)" for the trend
+bars, even though the attribute is named Ship Month of Year. Pass a `title` when the exact column header matters.
+
 ## Formatting that matters
 
 - Number formats: Revenue `"$"#,##0;("$"#,##0)`, Profit Margin `0.00%;(0.00%)` (negatives in parentheses), counts `#,##0`.
@@ -147,7 +188,8 @@ const { stitchedKey } = await s.buildColumnSetGrid({ datasetId, idOf, gridKey: '
     { title: 'Totals', metrics: ['Claim Count', 'Payment Amount'] },
     { title: 'By Customer Segment', attrs: ['Customer Segment'], metrics: ['Payment Amount', 'Deductible Amount'] },
     { microchart: { type: 'trendBar', metric: 'Payment Amount', attr: 'Customer Segment', format: { barColor: '#9586BC' } } },
-    { microchart: { type: 'sparkline', metric: 'Payment Amount', attr: 'Payment Date (Quarter)', format: { lineColor: '#54457A' } } },
+    { microchart: { type: 'sparkline', metric: 'Payment Amount', attr: 'Payment Date (Quarter)', points: ['last'],
+      format: { lineColor: '#54457A' } } },
   ] });
 // put stitchedKey (not gridKey) in the page layout
 ```
