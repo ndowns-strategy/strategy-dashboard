@@ -32,6 +32,30 @@ sales, with a change column.
 This applies to any request to build from a text description of an *existing* dashboard. A user who describes a new
 dashboard in their own words ("a bar chart of sales by region, sorted descending") has given the visuals; go ahead.
 
+## Sign-in and build path: Python builder first
+
+**Default: `python3 -m sdc login` and the Python builder** ([README.md, Python builder](README.md#python-builder)). Do
+not open Library in a browser and ask the user to sign in there just because the request says "log in to" the
+environment. Start the login in a terminal tab the user can answer (it reads hidden input, so never as a `!` command),
+then `sdc check` and `sdc build` the spec. A spec's `project_id` overrides `SDC_PROJECT_ID` in `.env`.
+
+**Switch to the browser and the JavaScript client only when** the dashboard needs a helper the Python builder doesn't
+have yet. As of 2026-12-09 those are on-canvas and object selectors, Modern Grids with row or column sets (microcharts
+included), heat map, Sankey, bubble, stacked bar and time attributes ([README.md](README.md), top: "not yet
+ported"). When you switch, tell the user first, in one line, which helper forces it, and prefer the browser where
+they're already signed in (Claude in Chrome) over a fresh one.
+
+A mix is fine: build what the spec covers with `sdc build`, then add only the missing pieces from a script that drives
+the same session (the side-panel selectors on Executive Overview - Profitability were built that way, 2026-12-01).
+
+Reading a dashboard to study it (no edits) may use whichever signed-in session is already open.
+
+**Why:** the repo offers both paths and doesn't rank them, so teammates got different flows for the same task: one was
+asked to sign in through a terminal, another through a browser Claude opened. The Python path is repeatable (one spec
+file, rebuildable, kept in `examples/`), checked offline before anything is built, and keeps its session across
+commands. The browser path loses the client and token on any full page reload, and its code has to be pasted into the
+page on every run.
+
 ## Everything else
 
 See [README.md](README.md) (the spec, house rules, troubleshooting) and [reference/README.md](reference/README.md) (one
