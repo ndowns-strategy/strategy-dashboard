@@ -157,7 +157,7 @@ that are missing, not visualizations, or on another page.
 | [`executive-overview-profitability.json`](examples/executive-overview-profitability.json) | Superstore Sales Performance Analytics Model | A rebuild of a Tableau "Executive Overview - Profitability" screenshot: KPI strip, bubble map with value color bands, stacked-area small multiples, filter panel. Built live 2026-12-01 ([map-catalog.md](reference/map-catalog.md)) |
 | [`advisor-sales-v3.json`](examples/advisor-sales-v3.json) | Advisor Sales and Opportunity Performance Model | A three-page rebuild from a screenshot: KPI strips, horizontal clustered bars, ranked grids ([grid-catalog.md](reference/grid-catalog.md)) |
 | [`advisor-kpis.json`](examples/advisor-kpis.json) | Advisor Sales and Opportunity Performance Model | KPI cards with Rich Text notes, derived metrics, ranked Top 15 grid ([iconic-kpi-catalog.md](reference/iconic-kpi-catalog.md)) |
-| [`advisor-sales-v2.json`](examples/advisor-sales-v2.json) | Advisor Sales and Opportunity Performance Model | **Cautionary.** Built from a markdown file alone, so every chart type was guessed. Why [CLAUDE.md](CLAUDE.md) requires a screenshot |
+| [`advisor-sales-v2.json`](examples/advisor-sales-v2.json) | Advisor Sales and Opportunity Performance Model | **Cautionary.** Built from a markdown file alone, so every chart type was guessed. Why [AGENTS.md](AGENTS.md) requires a screenshot |
 | [`retail-test.json`](examples/retail-test.json) | Retail Orders Sales Performance Model (global) | The first live Python build: two pages, 17 items (KPI cards, line, ring, donut, bars, a narrative) |
 | [`bar-catalog-test.json`](examples/bar-catalog-test.json) | Retail Orders Sales Performance Model (global) | Title bars (lines, alignment, fonts), reference lines ([bar-catalog.md](reference/bar-catalog.md)) |
 | [`pie-catalog-test.json`](examples/pie-catalog-test.json) | Retail Orders Sales Performance Model (global) | Pie and ring legends, data labels, leader lines, marker size ([pie-catalog.md](reference/pie-catalog.md)) |
@@ -330,7 +330,7 @@ These are conventions for dashboards built with this repo:
 
 - **A markdown file alone is not a source.** It loses chart types, sort order, values and layout. Rebuilding a
   dashboard needs a **screenshot**, alone or with the markdown, or the HTML behind the page. With only markdown, Claude
-  stops and asks for a screenshot (see [CLAUDE.md](CLAUDE.md)).
+  stops and asks for a screenshot (see [AGENTS.md](AGENTS.md)).
 - **Build the visualization, drop the annotations it can't show.** When a source chart has extra numbers around it
   that the Strategy chart can't draw (a value under each label, a change column beside the bars), build the chart
   alone. Don't add a grid or other object to carry those numbers. List what was dropped in the build summary. See
