@@ -133,13 +133,27 @@ const KPI_ZONE = { metric: 19, trend: 20, breakBy: 5 };            // KPICardVis
 const CMP_ZONE = { actual: 3, target: 4, breakBy: 5, trend: 6 };   // ComparisonKPI ('Metric', 'Compare With', 'Break By', 'Trend')
 const MM_ZONE = { metrics: 3, trend: 5 };                          // MultiMetricKPI (2+ metrics; trend attribute)
 // Microchart columns in a Modern Grid (chartCfg.format defaults the editor writes; override per chart).
+// Sparkline dataPoints.type: 1 = a dot on every point; 2 = only the keyPoints set true (first/last/min/max); pick them with
+// the microchart's `points` option. contentHeight 20 for both types, as the editor wrote on "Microchart Example"
+// (2026-12-08; the 2026-11 demo had 24 on trend bars). See reference/grid-catalog.md.
 const MICROCHART_DEFAULTS = {
   sparkline: { axisScaleScope: 0, axisScaleFunc: 0, lineColor: '#3F95D6', bc: 'TRANSPARENT', bo: 10, highlightLighten: 1.5, defaultPixelsPerValue: 6,
     spotRadius: 3, dataPoints: { type: 1, keyPoints: { first: false, last: false, min: false, max: false } }, highlightSpotColor: '#3B92ED',
     highlightLineColor: '#35383A', spotColor: '#3B92ED', keySpotColor: '#3B92ED', contentHeight: 20, valign: 1 },
   trendBar: { axisScaleScope: 0, axisScaleFunc: 0, barColor: '#3F95D6', lineColor: '#3F95D6', highlightLighten: 1.5, barSpacing: 1,
-    contentHeight: 24, valign: 1, zeroAxis: true, negBarColor: '#3F95D6' },
+    contentHeight: 20, valign: 1, zeroAxis: true, negBarColor: '#3F95D6' },
 };
+// A sparkline's dataPoints from buildColumnSetGrid's `points`: 'all' -> type 1; ['last', ...] -> type 2 with those flags.
+function microchartPoints(mc) {
+  if (mc.type !== 'sparkline') throw new Error(`points is for sparklines, not ${mc.type}`);
+  const keyPoints = { first: false, last: false, min: false, max: false };
+  if (mc.points === 'all') return { type: 1, keyPoints };
+  const pts = [].concat(mc.points);
+  const bad = pts.filter((p) => !(p in keyPoints));
+  if (bad.length || !pts.length) throw new Error(`points: 'all' or a list of first / last / min / max, not ${JSON.stringify(mc.points)}`);
+  for (const p of pts) keyPoints[p] = true;
+  return { type: 2, keyPoints };
+}
 // Full drop-zone enum from the Library app (mojo-dossier.js), incl. map zones: Grouping 11, GeoAttribute 12, Layout 13,
 // FromItem 14, ToItem 15, ItemSize 16, Latitude 17, Longitude 18, Metric 19, Trend 20, Geometry 21.
 // On-canvas selector Display Style (FormattingSelector.Style), from the editor's own enum; 7 metric slider, 8 metric
@@ -1579,7 +1593,9 @@ function client(token, projectId) {
       // with [metric, attribute] switched to DossierRawValueVisualizationStyle with a chartCfg widget prop.
       // rows: [attrName...]
       // sets: [{ title, attrs: [attrName...], metrics: [metricName...] }            plain set; attrs pivot above the metrics
-      //        { title, microchart: { type: 'sparkline'|'trendBar', metric, attr, format: {...} } }]
+      //        { title, microchart: { type: 'sparkline'|'trendBar', metric, attr, points, format: {...} } }]
+      //   points (sparkline only): 'all' (default: a dot on every point) or the key points to mark, e.g. ['last'] or
+      //   ['min', 'max'] from first / last / min / max. List a microchart set first to put its column before the metrics.
       // Returns { gridKey, stitchedKey, setKeys }. Put stitchedKey in the page layout.
       async buildColumnSetGrid({ datasetId, idOf, gridKey, pageKey = 'K53', protoKey = 'K51', rows, sets, title, mergeColumnHeaders = true }) {
         const S = newKey32();
@@ -1617,11 +1633,13 @@ function client(token, projectId) {
           keys.push(k);
           if (set.microchart) {
             const mc = set.microchart;
+            const format = { ...MICROCHART_DEFAULTS[mc.type], ...(mc.format || {}) };
+            if (mc.points !== undefined) format.dataPoints = microchartPoints(mc);
             const name = set.title || `${mc.metric} ${mc.type === 'sparkline' ? 'Trend' : 'Comparison'} by ${mc.attr}`;
             await add(k, [{ act: 'addUnit', unitId: idOf(mc.metric), unitType: 4, unitPos: 1, dsId: datasetId, isFirst: false },
               { act: 'addUnit', unitId: idOf(mc.attr), unitType: 12, unitPos: 2, dsId: datasetId, isFirst: false, axis: 2 }]);
             const cfg = [{ type: mc.type, n: name, autoName: !set.title, mid: ['@pLd' + idOf(mc.metric)], aid: ['@pLd' + idOf(mc.attr)],
-              format: { ...MICROCHART_DEFAULTS[mc.type], ...(mc.format || {}) } }];
+              format }];
             const dbl = JSON.stringify(cfg).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/&/g, '&amp;'); // double-escaped
             await s.edit([
               { act: 'format', unitKey: k, unitType: 521, formatType: 1, format: { FormattingView: { Title: name },
