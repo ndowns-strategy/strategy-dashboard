@@ -380,3 +380,8 @@ Some comments and catalogs mention files that aren't checked in:
 
 Dashboard and object ids in the catalogs (for example "zz shapes study") point to dashboards in the Strategy projects
 where each helper was studied, and may not exist in yours.
+
+## License
+
+Copyright (c) 2026 strategy-dashboard contributors. Licensed under the [MIT License](LICENSE).
+You may use, change and share this code under that license's terms.
